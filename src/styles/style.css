@@ -1,0 +1,129 @@
+ @import url(./global.css);
+
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container que simula o ecrã mobile do Figma */
+.tela-inicial {
+    width: 100%;
+    max-width: 393px;
+    min-height: 852px;
+    background-color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 24px 42px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Área superior do Logótipo completo (círculos + fotos + SenaMora? + cupido) */
+.hero-logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.hero-logo img {
+    width: 112%; /* Permite que o círculo tracejado toque nas laterais */
+    max-width: 440px;
+    height: auto;
+    display: block;
+}
+
+/* Container dos botões e texto inferior */
+.area-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 342px;
+}
+
+/* Estilo base dos dois botões */
+.btn-google,
+.btn-apple {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 54px;
+    border-radius: 9999px;
+    border: none;
+    font-family: var(--font-button);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.btn-google:active,
+.btn-apple:active {
+    transform: scale(0.98);
+}
+
+.btn-google img,
+.btn-apple img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+/* Botão Google */
+.btn-google {
+    background-color: transparent;
+    color: #1A1A1A;
+    margin-bottom: 14px;
+}
+
+.btn-google:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Botão Apple */
+.btn-apple {
+    background-color: #181818;
+    color: var(--color-white);
+    margin-bottom: 24px;
+}
+
+.btn-apple:hover {
+    background-color: #2A2A2A;
+}
+
+/* Texto de registo */
+.texto-cadastro {
+    font-family: var(--font-caption);
+    font-size: 14px;
+    font-weight: 400;
+    color: #1A1A1A;
+    text-align: center;
+}
+
+/* Destaque rosa no "Cadastre-se" */
+.text-highLight {
+    color: var(--color-rosababy);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.text-highLight:hover {
+    color: var(--color-macaAmor);
+    text-decoration: underline;
+}

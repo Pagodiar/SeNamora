@@ -1,0 +1,25 @@
+
+:root{
+--color-anemia: #FFCCD5;
+    --color-salmao: #FFB3C1;
+    --color-pessego: #FF8FA3;
+    --color-algodaoDoce: #FF758F;
+    --color-rosababy: #FF4D6D;
+    --color-macaAmor: #C9184A; 
+    --color-blush: #A4133C;
+    --color-vinho: #800F2F;
+    --color-sangue: #590D22;
+    --color-white: #fff;
+
+     --font-title-h1:  "Abhaya Libre ExtraBold", sans-serif;
+    --font-title-h2:  "Bebas Neue", sans-serif;
+    --font-title-h3:  "Libre Caslon Display", sans-serif;
+    --font-caption:  "Inter", sans-serif;
+    --font-button:  "Outfit", sans-serif;
+    --font-bcorpo:  "AmstelvarAlpha", sans-serif;
+}
+
+
+.text-highLight{
+    color: var(-);
+}
