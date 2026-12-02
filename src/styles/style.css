@@ -127,3 +127,135 @@ body {
     color: var(--color-macaAmor);
     text-decoration: underline;
 }
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.name-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid #E5E5E5;
+    padding: 10px 0;
+    font-family: var(--font-caption);
+    font-size: 16px;
+    font-weight: 500;
+    color: #1A1A1A;
+    background: transparent;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.name-input::placeholder {
+    color: #B0B0B0;
+    font-weight: 400;
+}
+
+.name-input:focus {
+    border-bottom-color: var(--color-rosababy);
+}
+
+.helper-texts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.helper-light {
+    color: #8E8E8E;
+    font-weight: 400;
+}
+
+.helper-bold {
+    color: #7A7A7A;
+    font-weight: 600;
+}
+
+/* Modal Bem Vinda */
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 10;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 310px;
+    background-color: var(--color-white);
+    border-radius: 20px;
+    padding: 28px 24px 24px;
+    text-align: center;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.modal-emoji {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.modal-title {
+    font-family: var(--font-button);
+    font-size: 20px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin-bottom: 10px;
+}
+
+.modal-desc {
+    font-family: var(--font-caption);
+    font-size: 13px;
+    line-height: 1.5;
+    color: #7A7A7A;
+    margin-bottom: 24px;
+}
+
+.btn-modal-primary {
+    width: 100%;
+    height: 44px;
+    border-radius: 9999px;
+    border: none;
+    background-color: var(--color-pessego);
+    color: var(--color-white);
+    font-family: var(--font-button);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-modal-primary:hover {
+    background-color: var(--color-rosababy);
+}
+
+.btn-modal-secondary {
+    background: none;
+    border: none;
+    font-family: var(--font-caption);
+    font-size: 13px;
+    font-weight: 600;
+    color: #2B2B2B;
+    cursor: pointer;
+    padding: 6px 12px;
+}
+
+.btn-modal-secondary:hover {
+    color: var(--color-rosababy);
+}
+
+@keyframes fadeIn {         /*@keyframes fadeIn é usado para dar animação para a barra de progresso */
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

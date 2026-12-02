@@ -4,42 +4,157 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Pagodiar">
-    <meta name="description" content="Página web sobre um relacionamentos de alunos do SENAI">
+    <meta name="description" content="Página web sobre relacionamentos de alunos do SENAI">
     <meta name="keywords" content="HTML, CSS, namoro, relacionamentos, SENAI">
     <title>SEnamora</title>
 
     <!-- Fontes do projeto -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- O global.css precisa de ser carregado antes do style.css -->
+    <!-- Estilos do projeto (global.css com variáveis + style.css com telas) -->
     <link rel="stylesheet" href="./src/styles/global.css">
     <link rel="stylesheet" href="./src/styles/style.css">
 </head>
 <body>
-    <main class="tela-inicial">
-        <!-- Secção superior com o Logótipo / Círculos e Cupido -->
-        <div class="hero-logo">
-            <img src="./src/images/Logo.svg" alt="Logo do SEnamora">
-        </div>
 
-        <!-- Secção inferior com os Botões de Login -->
-        <div class="area-login">
-            <button type="button" class="btn-google">
-                <img src="./src/images/flat-color-icons_google.svg" alt="">
-                <span>Continue com Google</span>
-            </button>
+    <main class="app-frame">
 
-            <button type="button" class="btn-apple">
-                <img src="./src/images/Vector.svg" alt="">
-                <span>Continue com Apple</span>
-            </button>
-            
-            <p class="texto-cadastro">
-                Não tem uma conta? <span class="text-highLight">Cadastre-se</span>
-            </p>
-        </div>
+        <!-- ==================== TELA 0: INICIAL / LOGIN ==================== -->
+        <section id="tela-inicial" class="tela ativa">
+            <div class="hero-logo">
+                <img src="./src/images/Logo.svg" alt="Logo do SEnamora">
+            </div>
+
+            <div class="area-login">
+                <button type="button" class="btn-google">
+                    <img src="./src/images/flat-color-icons_google.svg" alt="">
+                    <span>Continue com Google</span>
+                </button>
+
+                <button type="button" class="btn-apple">
+                    <img src="./src/images/Vector.svg" alt="">
+                    <span>Continue com Apple</span>
+                </button>
+                
+                <p class="texto-cadastro">
+                    Não tem uma conta? <span id="ir-para-cadastro" class="text-highLight">Cadastre-se</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== TELA 1: QUAL O SEU NOME? ==================== -->
+        <section id="tela-nome" class="tela">
+            <!-- Barra de Progresso -->
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 14%;"></div>
+            </div>
+
+            <!-- Botão Voltar -->
+            <header class="top-nav">
+                <button type="button" class="btn-back" onclick="irParaTela('tela-inicial')" aria-label="Voltar">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </header>
+
+            <!-- Conteúdo -->
+            <div class="content-area">
+                <h1 class="title">Qual o seu nome?</h1>
+
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="input-nome" 
+                        class="name-input" 
+                        placeholder="Seu primeiro nome" 
+                        autocomplete="given-name"
+                    >
+                </div>
+
+                <div class="helper-texts">
+                    <p class="helper-light">É assim que vai aparecer no teu perfil.</p>
+                    <p class="helper-bold">Não é possível alterar ele nos próximos 30 dias.</p>
+                </div>
+            </div>
+
+            <!-- Botão Próximo -->
+            <footer class="bottom-actions">
+                <button type="button" id="btn-proximo-nome" class="btn-next" disabled>
+                    <span>Próximo</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </footer>
+
+            <!-- Modal "Bem Vinda, [Nome]!" -->
+            <div id="modal-overlay" class="modal-overlay hidden">
+                <div class="modal-card">
+                    <div class="modal-emoji">👋</div>
+                    <h2 class="modal-title">Bem Vinda, <span id="nome-exibido"></span>!</h2>
+                    <p class="modal-desc">Há muito a descobrir por aí, mas vamos primeiro configurar o seu perfil.</p>
+
+                    <button type="button" id="btn-vamos" class="btn-modal-primary">Vamos</button>
+                    <button type="button" id="btn-editar" class="btn-modal-secondary">Editar nome</button>
+                </div>
+            </div>
+        </section>
+
     </main>
+
+    <script>
+        // Objeto central que guarda os dados do usuário durante todo o cadastro
+        const dadosUsuario = {
+            nome: ''
+        };
+
+        // Função global para trocar de tela sem recarregar o index.html
+        function irParaTela(idTela) {
+            document.querySelectorAll('.tela').forEach(tela => {
+                tela.classList.remove('ativa');
+            });
+            document.getElementById(idTela).classList.add('ativa');
+        }
+
+        // Botão "Cadastre-se" da Tela Inicial -> vai para Tela Nome
+        document.getElementById('ir-para-cadastro').addEventListener('click', () => {
+            irParaTela('tela-nome');
+        });
+
+        // Lógica da Tela "Qual o seu nome?"
+        const inputNome = document.getElementById('input-nome');
+        const btnProximoNome = document.getElementById('btn-proximo-nome');
+        const modalOverlay = document.getElementById('modal-overlay');
+        const nomeExibido = document.getElementById('nome-exibido');
+        const btnEditar = document.getElementById('btn-editar');
+        const btnVamos = document.getElementById('btn-vamos');
+
+        inputNome.addEventListener('input', () => {
+            btnProximoNome.disabled = inputNome.value.trim().length === 0;
+        });
+
+        btnProximoNome.addEventListener('click', () => {
+            const nome = inputNome.value.trim();
+            if (nome) {
+                dadosUsuario.nome = nome;
+                nomeExibido.textContent = nome;
+                modalOverlay.classList.remove('hidden');
+            }
+        });
+
+        btnEditar.addEventListener('click', () => {
+            modalOverlay.classList.add('hidden');
+            inputNome.focus();
+        });
+
+        btnVamos.addEventListener('click', () => {
+            modalOverlay.classList.add('hidden');
+            alert(`Nome salvo: ${dadosUsuario.nome}! Pronto para a próxima tela.`);
+        });
+    </script>
+
 </body>
 </html>
