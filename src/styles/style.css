@@ -1,261 +1,357 @@
  @import url(./global.css);
 
- * {
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: var(--font-body);
 }
 
 body {
-    background-color: #f4f4f6;
+    background-color: var(--tertiary-anemia);
     display: flex;
     justify-content: center;
-    align-items: center;
     min-height: 100vh;
 }
 
-/* Container que simula o ecrã mobile do Figma */
-.tela-inicial {
+/* CONTAINER DA TELA MOBILE */
+.celular {
     width: 100%;
-    max-width: 393px;
-    min-height: 852px;
+    max-width: 400px;
+    min-height: 100vh;
     background-color: var(--color-white);
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: space-between;
-    padding: 24px 24px 42px;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    color: var(--segundary-sangue);
+    box-shadow: 0 10px 30px rgba(89, 13, 34, 0.08);
 }
 
-/* Área superior do Logótipo completo (círculos + fotos + SenaMora? + cupido) */
-.hero-logo {
-    width: 100%;
+/* TOPO / HEADER */
+.topo {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    margin-top: 8px;
+    margin-bottom: 20px;
 }
 
-.hero-logo img {
-    width: 112%; /* Permite que o círculo tracejado toque nas laterais */
-    max-width: 440px;
-    height: auto;
-    display: block;
-}
-
-/* Container dos botões e texto inferior */
-.area-login {
+.logo-area {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    width: 100%;
-    max-width: 342px;
+    gap: 8px;
+    font-family: var(--font-h);
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--segundary-vinho);
+    text-decoration: none;
 }
 
-/* Estilo base dos dois botões */
-.btn-google,
-.btn-apple {
+.logo-icone {
+    background-color: var(--segundary-vinho);
+    color: var(--color-white);
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    width: 100%;
-    height: 54px;
-    border-radius: 9999px;
-    border: none;
-    font-family: var(--font-button);
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.1s ease;
+    font-family: var(--font-h);
+    font-size: 15px;
 }
 
-.btn-google:active,
-.btn-apple:active {
-    transform: scale(0.98);
+.etiqueta {
+    background-color: var(--tertiary-anemia);
+    color: var(--segundary-vinho);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-.btn-google img,
-.btn-apple img {
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
+.voltar {
+    text-decoration: none;
+    color: var(--segundary-sangue);
+    font-size: 20px;
+    font-weight: bold;
 }
 
-/* Botão Google */
-.btn-google {
-    background-color: transparent;
-    color: #1A1A1A;
+/* TIPOGRAFIA */
+h1 {
+    font-family: var(--font-h);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--segundary-sangue);
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.subtitulo {
+    font-size: 14px;
+    color: var(--segundary-blush);
+    line-height: 1.45;
+    margin-bottom: 20px;
+}
+
+/* CAMPOS DE FORMULÁRIO */
+.campo {
     margin-bottom: 14px;
 }
 
-.btn-google:hover {
-    background-color: rgba(0, 0, 0, 0.04);
+.campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--segundary-sangue);
+    margin-bottom: 6px;
 }
 
-/* Botão Apple */
-.btn-apple {
-    background-color: #181818;
-    color: var(--color-white);
-    margin-bottom: 24px;
-}
-
-.btn-apple:hover {
-    background-color: #2A2A2A;
-}
-
-/* Texto de registo */
-.texto-cadastro {
-    font-family: var(--font-caption);
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--tertiary-salmao);
+    border-radius: 10px;
+    background-color: var(--color-white);
     font-size: 14px;
-    font-weight: 400;
-    color: #1A1A1A;
+    color: var(--segundary-sangue);
+    transition: border-color 0.2s;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: var(--tertiary-pessego);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: var(--primary-macaamor);
+}
+
+/* BOTÕES DE OPÇÃO (TURNO, OBJETIVO, INTERESSES) */
+.opcoes-grid {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.opcao-btn {
+    flex: 1;
+    padding: 10px;
     text-align: center;
-}
-
-/* Destaque rosa no "Cadastre-se" */
-.text-highLight {
-    color: var(--color-rosababy);
-    font-weight: 500;
+    background-color: var(--color-white);
+    border: 1px solid var(--tertiary-salmao);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--segundary-blush);
     cursor: pointer;
+    transition: all 0.2s;
 }
 
-.text-highLight:hover {
-    color: var(--color-macaAmor);
+.opcao-btn:hover {
+    border-color: var(--primary-rosababy);
+}
+
+.opcao-btn.ativo {
+    background-color: var(--segundary-vinho);
+    color: var(--color-white);
+    border-color: var(--segundary-vinho);
+}
+
+/* BOTÕES DE AÇÃO PRINCIPAIS */
+.btn-vinho {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background-color: var(--segundary-vinho);
+    color: var(--color-white);
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-h);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: background-color 0.2s;
+}
+
+.btn-vinho:hover {
+    background-color: var(--primary-macaamor);
+}
+
+.btn-branco {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background-color: var(--color-white);
+    color: var(--segundary-vinho);
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid var(--tertiary-salmao);
+    border-radius: 12px;
+    font-family: var(--font-h);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-branco:hover {
+    background-color: var(--tertiary-anemia);
+}
+
+/* RODAPÉ E LINKS */
+.texto-rodape {
+    text-align: center;
+    font-size: 12px;
+    color: var(--segundary-blush);
+    margin-top: 12px;
+}
+
+.texto-rodape a {
+    color: var(--primary-macaamor);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.texto-rodape a:hover {
+    color: var(--primary-rosababy);
     text-decoration: underline;
 }
 
-.input-group {
+/* =========================================
+   ESTILOS FINAIS (CONVERSAS, CHAT, PERFIS E LANDING)
+   ========================================= */
+
+/* Avatares e Conversas */
+.matches-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
     margin-bottom: 16px;
 }
 
-.name-input {
-    width: 100%;
-    border: none;
-    border-bottom: 1.5px solid #E5E5E5;
-    padding: 10px 0;
-    font-family: var(--font-caption);
-    font-size: 16px;
-    font-weight: 500;
-    color: #1A1A1A;
-    background: transparent;
-    outline: none;
-    transition: border-color 0.2s ease;
+.match-avatar {
+    text-align: center;
+    text-decoration: none;
+    color: var(--segundary-sangue);
+    font-size: 12px;
+    font-weight: 600;
 }
 
-.name-input::placeholder {
-    color: #B0B0B0;
-    font-weight: 400;
+.match-avatar img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-macaamor);
+    display: block;
+    margin-bottom: 4px;
 }
 
-.name-input:focus {
-    border-bottom-color: var(--color-rosababy);
+.chat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--tertiary-anemia);
+    text-decoration: none;
+    color: var(--segundary-sangue);
 }
 
-.helper-texts {
+.chat-item img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.chat-info {
+    flex: 1;
+}
+
+.chat-nome {
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.chat-msg {
+    font-size: 12px;
+    color: var(--segundary-blush);
+    margin-top: 2px;
+}
+
+.badge-nao-lida {
+    background-color: var(--primary-macaamor);
+    color: var(--color-white);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+}
+
+/* Balões de Chat */
+.mensagens-area {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    font-size: 12px;
+    gap: 10px;
+    padding: 12px 0;
+}
+
+.msg-recebida {
+    align-self: flex-start;
+    background-color: var(--tertiary-anemia);
+    color: var(--segundary-sangue);
+    padding: 10px 14px;
+    border-radius: 16px 16px 16px 4px;
+    max-width: 80%;
+    font-size: 13px;
     line-height: 1.4;
 }
 
-.helper-light {
-    color: #8E8E8E;
-    font-weight: 400;
-}
-
-.helper-bold {
-    color: #7A7A7A;
-    font-weight: 600;
-}
-
-/* Modal Bem Vinda */
-.modal-overlay {
-    position: absolute;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    z-index: 10;
-    animation: fadeIn 0.2s ease;
-}
-
-.modal-overlay.hidden {
-    display: none;
-}
-
-.modal-card {
-    width: 100%;
-    max-width: 310px;
-    background-color: var(--color-white);
-    border-radius: 20px;
-    padding: 28px 24px 24px;
-    text-align: center;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
-}
-
-.modal-emoji {
-    font-size: 36px;
-    margin-bottom: 12px;
-}
-
-.modal-title {
-    font-family: var(--font-button);
-    font-size: 20px;
-    font-weight: 600;
-    color: #1A1A1A;
-    margin-bottom: 10px;
-}
-
-.modal-desc {
-    font-family: var(--font-caption);
-    font-size: 13px;
-    line-height: 1.5;
-    color: #7A7A7A;
-    margin-bottom: 24px;
-}
-
-.btn-modal-primary {
-    width: 100%;
-    height: 44px;
-    border-radius: 9999px;
-    border: none;
-    background-color: var(--color-pessego);
+.msg-enviada {
+    align-self: flex-end;
+    background-color: var(--segundary-vinho);
     color: var(--color-white);
-    font-family: var(--font-button);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-bottom: 12px;
-    transition: background-color 0.2s ease;
-}
-
-.btn-modal-primary:hover {
-    background-color: var(--color-rosababy);
-}
-
-.btn-modal-secondary {
-    background: none;
-    border: none;
-    font-family: var(--font-caption);
+    padding: 10px 14px;
+    border-radius: 16px 16px 4px 16px;
+    max-width: 80%;
     font-size: 13px;
+    line-height: 1.4;
+}
+
+.msg-hora {
+    display: block;
+    font-size: 10px;
+    opacity: 0.7;
+    margin-top: 4px;
+    text-align: right;
+}
+
+/* Cards de Informação (Perfil e Landing) */
+.box-info {
+    background-color: var(--color-white);
+    border: 1px solid var(--tertiary-anemia);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.tag-rosa {
+    background-color: var(--tertiary-anemia);
+    color: var(--segundary-vinho);
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 11px;
     font-weight: 600;
-    color: #2B2B2B;
-    cursor: pointer;
-    padding: 6px 12px;
-}
-
-.btn-modal-secondary:hover {
-    color: var(--color-rosababy);
-}
-
-@keyframes fadeIn {         /*@keyframes fadeIn é usado para dar animação para a barra de progresso */
-    from { opacity: 0; }
-    to { opacity: 1; }
 }

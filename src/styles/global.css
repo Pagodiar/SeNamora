@@ -2,27 +2,18 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root{
---color-anemia: #FFCCD5;
-    --color-salmao: #FFB3C1;
-    --color-pessego: #FF8FA3;
-    --color-algodaoDoce: #FF758F;
-    --color-rosababy: #FF4D6D;
-    --color-macaAmor: #C9184A; 
-    --color-blush: #A4133C;
-    --color-vinho: #800F2F;
-    --color-sangue: #590D22;
-    --color-white: #fff;
-    --color-black: #000;
+    --tertiary-anemia: #FFCCD5;
+    --tertiary-salmao: #FFB3C1;
+    --tertiary-pessego: #FF8FA3;
+    --primary-rosababy: #FF4D6D;
+    --primary-algodaodoce: #FF758F;
+    --primary-macaamor: #C9184A;
+    --segundary-blush: #A4133C;
+    --segundary-vinho: #800F2F;
+    --segundary-sangue: #590D22;
+    --color-white: #ffffff;
+    --color-black: #0000;
 
-     --font-title-h1:  "Abhaya Libre ExtraBold", sans-serif;
-    --font-title-h2:  "Bebas Neue", sans-serif;
-    --font-title-h3:  "Libre Caslon Display", sans-serif;
-    --font-caption:  "Inter", sans-serif;
-    --font-button:  "Outfit", sans-serif;
-    --font-bcorpo:  "AmstelvarAlpha", sans-serif;
-}
-
-
-.text-highLight{
-    color: var(-);
+    --font-h:  "Jost", sans-serif;
+    --font-body: "Instrument Sans", sans-serif;
 }
