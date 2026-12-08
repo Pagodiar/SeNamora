@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senamora - Criar Conta</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="celular">
+    <div>
+      <!-- Topo -->
+      <div class="topo">
+        <a href="index.html" class="voltar">←</a>
+        <div class="logo-area">
+          <div class="logo-icone">S</div>
+          <span>Senamora</span>
+        </div>
+        <span class="etiqueta">Passo 1 de 2</span>
+      </div>
+
+      <h1>Crie sua conta</h1>
+      <p class="subtitulo">Preencha seus dados básicos para liberar seu acesso na comunidade do SENAI.</p>
+
+      <!-- Formulário -->
+      <form action="cadastro2.html">
+        <div class="campo">
+          <label>Nome ou apelido</label>
+          <input type="text" placeholder="Ex: Ana Clara" required>
+        </div>
+
+        <div class="campo">
+          <label>Data de nascimento</label>
+          <input type="date" required>
+        </div>
+
+        <div class="campo">
+          <label>E-mail</label>
+          <input type="email" placeholder="voce@aluno.senai.br" required>
+        </div>
+
+        <div class="campo">
+          <label>Unidade SENAI</label>
+          <select>
+            <option>SENAI Brás</option>
+            <option>SENAI Suíço-Brasileira</option>
+            <option>SENAI Anchieta</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Seu curso</label>
+          <input type="text" placeholder="Ex: Mecatrônica, Design, Sistemas...">
+        </div>
+
+        <div class="campo">
+          <label>Turno</label>
+          <div class="opcoes-grid">
+            <span class="opcao-btn ativo">Manhã</span>
+            <span class="opcao-btn">Tarde</span>
+            <span class="opcao-btn">Noite</span>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>O que você procura?</label>
+          <div class="opcoes-grid">
+            <span class="opcao-btn ativo">Romance</span>
+            <span class="opcao-btn">Amizade</span>
+            <span class="opcao-btn">Os dois</span>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Crie uma senha</label>
+          <input type="password" placeholder="Mínimo de 8 caracteres" required>
+        </div>
+
+        <button type="submit" class="btn-vinho">Criar conta e continuar →</button>
+      </form>
+
+      <p class="texto-rodape">
+        Já tem conta? <a href="login.html">Entrar agora</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>
