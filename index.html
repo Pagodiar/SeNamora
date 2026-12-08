@@ -1,160 +1,47 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Pagodiar">
-    <meta name="description" content="Página web sobre relacionamentos de alunos do SENAI">
-    <meta name="keywords" content="HTML, CSS, namoro, relacionamentos, SENAI">
-    <title>SEnamora</title>
-
-    <!-- Fontes do projeto -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Estilos do projeto (global.css com variáveis + style.css com telas) -->
-    <link rel="stylesheet" href="./src/styles/global.css">
-    <link rel="stylesheet" href="./src/styles/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senamora - Boas-vindas</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="celular">
+    <!-- Topo -->
+    <div class="topo">
+      <div class="logo-area">
+        <div class="logo-icone">S</div>
+        <span>Senamora</span>
+      </div>
+      <span class="etiqueta">SENAI</span>
+    </div>
 
-    <main class="app-frame">
+    <!-- Conteúdo Central -->
+    <div>
+      <img 
+        src="https://unsplash.com" 
+        alt="Estudantes no SENAI"
+        style="width: 100%; height: 220px; object-fit: cover; border-radius: 16px; margin-bottom: 20px;"
+      >
 
-        <!-- ==================== TELA 0: INICIAL / LOGIN ==================== -->
-        <section id="tela-inicial" class="tela ativa">
-            <div class="hero-logo">
-                <img src="./src/images/Logo.svg" alt="Logo do SEnamora">
-            </div>
+      <h1>Conexões reais no seu SENAI.</h1>
+      <p class="subtitulo">
+        Conheça estudantes do seu curso ou unidade para viver um romance ou fazer novas amizades no intervalo.
+      </p>
 
-            <div class="area-login">
-                <button type="button" class="btn-google">
-                    <img src="./src/images/flat-color-icons_google.svg" alt="">
-                    <span>Continue com Google</span>
-                </button>
+      <div class="opcoes-grid" style="margin-bottom: 24px;">
+        <span class="opcao-btn" style="color: #7A1324;">♥ Paquera e romance</span>
+        <span class="opcao-btn">👥 Amizades e grupos</span>
+      </div>
+    </div>
 
-                <button type="button" class="btn-apple">
-                    <img src="./src/images/Vector.svg" alt="">
-                    <span>Continue com Apple</span>
-                </button>
-                
-                <p class="texto-cadastro">
-                    Não tem uma conta? <span id="ir-para-cadastro" class="text-highLight">Cadastre-se</span>
-                </p>
-            </div>
-        </section>
-
-        <!-- ==================== TELA 1: QUAL O SEU NOME? ==================== -->
-        <section id="tela-nome" class="tela">
-            <!-- Barra de Progresso -->
-            <div class="progress-bar">
-                <div class="progress-fill" style="width: 14%;"></div>
-            </div>
-
-            <!-- Botão Voltar -->
-            <header class="top-nav">
-                <button type="button" class="btn-back" onclick="irParaTela('tela-inicial')" aria-label="Voltar">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-            </header>
-
-            <!-- Conteúdo -->
-            <div class="content-area">
-                <h1 class="title">Qual o seu nome?</h1>
-
-                <div class="input-group">
-                    <input 
-                        type="text" 
-                        id="input-nome" 
-                        class="name-input" 
-                        placeholder="Seu primeiro nome" 
-                        autocomplete="given-name"
-                    >
-                </div>
-
-                <div class="helper-texts">
-                    <p class="helper-light">É assim que vai aparecer no teu perfil.</p>
-                    <p class="helper-bold">Não é possível alterar ele nos próximos 30 dias.</p>
-                </div>
-            </div>
-
-            <!-- Botão Próximo -->
-            <footer class="bottom-actions">
-                <button type="button" id="btn-proximo-nome" class="btn-next" disabled>
-                    <span>Próximo</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-            </footer>
-
-            <!-- Modal "Bem Vinda, [Nome]!" -->
-            <div id="modal-overlay" class="modal-overlay hidden">
-                <div class="modal-card">
-                    <div class="modal-emoji">👋</div>
-                    <h2 class="modal-title">Bem Vinda, <span id="nome-exibido"></span>!</h2>
-                    <p class="modal-desc">Há muito a descobrir por aí, mas vamos primeiro configurar o seu perfil.</p>
-
-                    <button type="button" id="btn-vamos" class="btn-modal-primary">Vamos</button>
-                    <button type="button" id="btn-editar" class="btn-modal-secondary">Editar nome</button>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <script>
-        // Objeto central que guarda os dados do usuário durante todo o cadastro
-        const dadosUsuario = {
-            nome: ''
-        };
-
-        // Função global para trocar de tela sem recarregar o index.html
-        function irParaTela(idTela) {
-            document.querySelectorAll('.tela').forEach(tela => {
-                tela.classList.remove('ativa');
-            });
-            document.getElementById(idTela).classList.add('ativa');
-        }
-
-        // Botão "Cadastre-se" da Tela Inicial -> vai para Tela Nome
-        document.getElementById('ir-para-cadastro').addEventListener('click', () => {
-            irParaTela('tela-nome');
-        });
-
-        // Lógica da Tela "Qual o seu nome?"
-        const inputNome = document.getElementById('input-nome');
-        const btnProximoNome = document.getElementById('btn-proximo-nome');
-        const modalOverlay = document.getElementById('modal-overlay');
-        const nomeExibido = document.getElementById('nome-exibido');
-        const btnEditar = document.getElementById('btn-editar');
-        const btnVamos = document.getElementById('btn-vamos');
-
-        inputNome.addEventListener('input', () => {
-            btnProximoNome.disabled = inputNome.value.trim().length === 0;
-        });
-
-        btnProximoNome.addEventListener('click', () => {
-            const nome = inputNome.value.trim();
-            if (nome) {
-                dadosUsuario.nome = nome;
-                nomeExibido.textContent = nome;
-                modalOverlay.classList.remove('hidden');
-            }
-        });
-
-        btnEditar.addEventListener('click', () => {
-            modalOverlay.classList.add('hidden');
-            inputNome.focus();
-        });
-
-        btnVamos.addEventListener('click', () => {
-            modalOverlay.classList.add('hidden');
-            alert(`Nome salvo: ${dadosUsuario.nome}! Pronto para a próxima tela.`);
-        });
-    </script>
-
+    <!-- Botões de baixo -->
+    <div>
+      <a href="cadastro1.html" class="btn-vinho">Criar minha conta →</a>
+      <a href="login.html" class="btn-branco">Já tenho conta, entrar</a>
+      <p class="texto-rodape">Exclusivo para maiores de 18 anos da comunidade SENAI.</p>
+    </div>
+  </div>
 </body>
 </html>
