@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senamora - Conversas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="celular">
+    <div>
+      <!-- Topo -->
+      <div class="topo">
+        <h1>Conversas</h1>
+        <span class="etiqueta">📍 SENAI Brás</span>
+      </div>
+
+      <!-- Busca -->
+      <div class="campo">
+        <input type="text" placeholder="🔍 Buscar por nome ou curso...">
+      </div>
+
+      <!-- Filtros -->
+      <div class="opcoes-grid" style="margin-bottom: 16px;">
+        <span class="opcao-btn ativo" style="padding: 6px; font-size: 12px;">Todos</span>
+        <span class="opcao-btn" style="padding: 6px; font-size: 12px;">Romance</span>
+        <span class="opcao-btn" style="padding: 6px; font-size: 12px;">Amizade</span>
+      </div>
+
+      <!-- Novos Matches -->
+      <p style="font-size: 12px; font-weight: 700; margin-bottom: 10px;">Novos matches</p>
+      <div class="matches-row">
+        <a href="chat.html" class="match-avatar">
+          <img src="https://unsplash.com" alt="Duda">
+          Duda
+        </a>
+        <a href="chat.html" class="match-avatar">
+          <img src="https://unsplash.com" alt="Pedro">
+          Pedro
+        </a>
+        <a href="chat.html" class="match-avatar">
+          <img src="https://unsplash.com" alt="Camila">
+          Camila
+        </a>
+        <a href="chat.html" class="match-avatar">
+          <img src="https://unsplash.com" alt="Zé Felipe">
+          Zé Felipe
+        </a>
+      </div>
+
+      <!-- Lista de Mensagens -->
+      <p style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">Mensagens</p>
+
+      <a href="chat.html" class="chat-item">
+        <img src="https://unsplash.com" alt="Duda">
+        <div class="chat-info">
+          <div class="chat-nome">
+            <span>Duda · Design</span>
+            <span style="font-size: 11px; color: var(--primary-macaamor);">20:42</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <p class="chat-msg">Fechou! Me manda o quando sair da sala.</p>
+            <span class="badge-nao-lida">1</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="chat.html" class="chat-item">
+        <img src="https://unsplash.com" alt="Pedro">
+        <div class="chat-info">
+          <div class="chat-nome">
+            <span>Pedro · Mecatrônica</span>
+            <span style="font-size: 11px; color: var(--tertiary-pessego);">19:15</span>
+          </div>
+          <p class="chat-msg">Qual laboratório você tá hoje?</p>
+        </div>
+      </a>
+
+      <a href="chat.html" class="chat-item">
+        <img src="https://unsplash.com" alt="Camila">
+        <div class="chat-info">
+          <div class="chat-nome">
+            <span>Camila · Redes</span>
+            <span style="font-size: 11px; color: var(--tertiary-pessego);">Seg</span>
+          </div>
+          <p class="chat-msg">Boa prova! Depois conta como foi.</p>
+        </div>
+      </a>
+    </div>
+
+    <!-- Menu Inferior -->
+    <nav class="menu-inferior">
+      <a href="descobrir.html" class="menu-item">🔥<span>Descobrir</span></a>
+      <a href="match.html" class="menu-item">♥<span>Matches</span></a>
+      <a href="conversas.html" class="menu-item ativo">💬<span>Conversas</span></a>
+      <a href="meu-perfil.html" class="menu-item">👤<span>Perfil</span></a>
+    </nav>
+  </div>
+</body>
+</html>
