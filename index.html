@@ -3,13 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Senamora - Boas-vindas</title>
+  <title>Senamora - Conexões reais no seu SENAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Jost:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/global.css">
   <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-  <div class="celular">
-    <!-- Topo -->
+
+  <!-- TELA 1: LANDING PAGE -->
+  <div id="tela-landing" class="celular ativa">
+    <div>
+      <div class="topo">
+        <div class="logo-area">
+          <div class="logo-icone">S</div>
+          <span>Senamora</span>
+        </div>
+        <button onclick="irParaTela('tela-login')" class="etiqueta" style="border:none; cursor:pointer;">Entrar</button>
+      </div>
+
+      <span class="tag-rosa" style="display:inline-block; margin-bottom:10px;">♥ Exclusivo comunidade SENAI</span>
+      <h1>Seu próximo match no SENAI começa no intervalo.</h1>
+      <p class="subtitulo">
+        Conecte-se com estudantes da sua unidade para viver um romance ou criar novas amizades nos corredores e laboratórios.
+      </p>
+
+      <button onclick="irParaTela('tela-boas-vindas')" class="btn-vinho">Começar agora →</button>
+      <button onclick="irParaTela('tela-login')" class="btn-branco" style="margin-bottom:18px;">Já tenho conta</button>
+
+      <img 
+        src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&auto=format&fit=crop" 
+        alt="Estudantes no SENAI"
+        style="width: 100%; height: 190px; object-fit: cover; border-radius: 18px; margin-bottom: 20px;"
+      >
+
+      <h2 style="font-size: 20px; margin-bottom: 6px;">Três passos do perfil ao primeiro papo</h2>
+      <p class="subtitulo" style="margin-bottom: 12px;">Simples, rápido e pensado para a rotina de quem estuda no SENAI.</p>
+
+      <div class="passo-card">
+        <div class="passo-num">1</div>
+        <div>
+          <strong style="font-size: 13.5px; display:block;">Crie seu perfil SENAI</strong>
+          <span style="font-size: 12px; color: var(--segundary-blush);">Informe sua unidade, curso, turno e o que você procura.</span>
+        </div>
+      </div>
+
+      <div class="passo-card">
+        <div class="passo-num">2</div>
+        <div>
+          <strong style="font-size: 13.5px; display:block;">Explore perfis do campus</strong>
+          <span style="font-size: 12px; color: var(--segundary-blush);">Filtre por romance ou amizade e curta quem combina com você.</span>
+        </div>
+      </div>
+
+      <div class="passo-card" style="margin-bottom: 18px;">
+        <div class="passo-num">3</div>
+        <div>
+          <strong style="font-size: 13.5px; display:block;">Deu match? Chame no intervalo</strong>
+          <span style="font-size: 12px; color: var(--segundary-blush);">Converse em tempo real e marque um café na cantina.</span>
+        </div>
+      </div>
+
+      <div class="celular-escuro" style="border-radius: 20px; padding: 20px; text-align: left;">
+        <h3 style="color: var(--color-white); font-size: 18px; margin-bottom: 6px;">Pronto para aumentar suas conexões no campus?</h3>
+        <p style="font-size: 12px; color: var(--tertiary-anemia); margin-bottom: 14px;">Cadastre-se gratuitamente com seu e-mail de estudante.</p>
+        <button onclick="irParaTela('tela-cadastro1')" class="btn-branco" style="font-weight:700;">Criar minha conta gratuita</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA 2: BOAS-VINDAS -->
+  <div id="tela-boas-vindas" class="celular">
     <div class="topo">
       <div class="logo-area">
         <div class="logo-icone">S</div>
@@ -18,10 +83,9 @@
       <span class="etiqueta">SENAI</span>
     </div>
 
-    <!-- Conteúdo Central -->
     <div>
       <img 
-        src="https://unsplash.com" 
+        src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&auto=format&fit=crop" 
         alt="Estudantes no SENAI"
         style="width: 100%; height: 220px; object-fit: cover; border-radius: 16px; margin-bottom: 20px;"
       >
@@ -32,24 +96,23 @@
       </p>
 
       <div class="opcoes-grid" style="margin-bottom: 24px;">
-        <span class="opcao-btn" style="color: #7A1324;">♥ Paquera e romance</span>
+        <span class="opcao-btn ativo">♥ Paquera e romance</span>
         <span class="opcao-btn">👥 Amizades e grupos</span>
       </div>
     </div>
 
-    <!-- Botões de baixo -->
     <div>
-      <a href="cadastro1.html" class="btn-vinho">Criar minha conta →</a>
-      <a href="login.html" class="btn-branco">Já tenho conta, entrar</a>
+      <button onclick="irParaTela('tela-cadastro1')" class="btn-vinho">Criar minha conta →</button>
+      <button onclick="irParaTela('tela-login')" class="btn-branco">Já tenho conta, entrar</button>
       <p class="texto-rodape">Exclusivo para maiores de 18 anos da comunidade SENAI.</p>
     </div>
   </div>
 
-   <div class="celular">
+  <!-- TELA 3: CADASTRO PASSO 1 DE 2 -->
+  <div id="tela-cadastro1" class="celular">
     <div>
-      <!-- Topo -->
       <div class="topo">
-        <a href="index.html" class="voltar">←</a>
+        <button onclick="irParaTela('tela-boas-vindas')" class="voltar">←</button>
         <div class="logo-area">
           <div class="logo-icone">S</div>
           <span>Senamora</span>
@@ -60,8 +123,7 @@
       <h1>Crie sua conta</h1>
       <p class="subtitulo">Preencha seus dados básicos para liberar seu acesso na comunidade do SENAI.</p>
 
-      <!-- Formulário -->
-      <form action="cadastro2.html">
+      <form onsubmit="event.preventDefault(); irParaTela('tela-cadastro2');">
         <div class="campo">
           <label>Nome ou apelido</label>
           <input type="text" placeholder="Ex: Ana Clara" required>
@@ -93,7 +155,7 @@
 
         <div class="campo">
           <label>Turno</label>
-          <div class="opcoes-grid">
+          <div class="opcoes-grid grupo-unico">
             <span class="opcao-btn ativo">Manhã</span>
             <span class="opcao-btn">Tarde</span>
             <span class="opcao-btn">Noite</span>
@@ -102,7 +164,7 @@
 
         <div class="campo">
           <label>O que você procura?</label>
-          <div class="opcoes-grid">
+          <div class="opcoes-grid grupo-unico">
             <span class="opcao-btn ativo">Romance</span>
             <span class="opcao-btn">Amizade</span>
             <span class="opcao-btn">Os dois</span>
@@ -118,16 +180,16 @@
       </form>
 
       <p class="texto-rodape">
-        Já tem conta? <a href="login.html">Entrar agora</a>
+        Já tem conta? <a href="#" onclick="event.preventDefault(); irParaTela('tela-login');">Entrar agora</a>
       </p>
     </div>
   </div>
 
-   <div class="celular">
+  <!-- TELA 4: CADASTRO PASSO 2 DE 2 -->
+  <div id="tela-cadastro2" class="celular">
     <div>
-      <!-- Topo -->
       <div class="topo">
-        <a href="cadastro1.html" class="voltar">←</a>
+        <button onclick="irParaTela('tela-cadastro1')" class="voltar">←</button>
         <div class="logo-area">
           <div class="logo-icone">S</div>
           <span>Senamora</span>
@@ -138,12 +200,11 @@
       <h1>Monte seu perfil</h1>
       <p class="subtitulo">Adicione suas fotos, uma bio rápida e escolha seus interesses.</p>
 
-      <!-- Fotos -->
       <div class="campo">
         <label>Suas fotos (1 / 3 adicionada)</label>
         <div class="opcoes-grid">
           <img 
-            src="https://unsplash.com" 
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop" 
             alt="Foto"
             style="width: 31%; height: 120px; object-fit: cover; border-radius: 10px;"
           >
@@ -156,16 +217,14 @@
         </div>
       </div>
 
-      <!-- Bio -->
       <div class="campo">
         <label>Bio rápida</label>
         <textarea rows="3" placeholder="Ex: Entre um projeto de mecatrônica e um café no intervalo. Bora trocar ideia?"></textarea>
       </div>
 
-      <!-- Interesses -->
       <div class="campo">
         <label>Seus interesses</label>
-        <div class="opcoes-grid">
+        <div class="opcoes-grid grupo-multiplo">
           <span class="opcao-btn ativo">Café do intervalo</span>
           <span class="opcao-btn ativo">Projeto integrador</span>
           <span class="opcao-btn">Robótica</span>
@@ -177,32 +236,30 @@
     </div>
 
     <div>
-      <a href="login.html" class="btn-vinho">✓ Finalizar cadastro</a>
-      <p class="texto-rodape"><a href="login.html" style="color: #888;">Pular por enquanto</a></p>
+      <button onclick="irParaTela('tela-splash')" class="btn-vinho">✓ Finalizar cadastro</button>
+      <p class="texto-rodape"><a href="#" onclick="event.preventDefault(); irParaTela('tela-splash');" style="color: #888;">Pular por enquanto</a></p>
     </div>
   </div>
 
-  <div class="celular">
+  <!-- TELA 5: LOGIN -->
+  <div id="tela-login" class="celular">
     <div>
-      <!-- Topo -->
       <div class="topo">
-        <a href="index.html" class="voltar">←</a>
+        <button onclick="irParaTela('tela-boas-vindas')" class="voltar">←</button>
         <div class="logo-area">
           <div class="logo-icone">S</div>
           <span>Senamora</span>
         </div>
-        <a href="cadastro1.html" style="font-size: 13px; color: #7A1324; font-weight: bold; text-decoration: none;">Criar conta</a>
+        <a href="#" onclick="event.preventDefault(); irParaTela('tela-cadastro1');" style="font-size: 13px; color: #7A1324; font-weight: bold; text-decoration: none;">Criar conta</a>
       </div>
 
-      <!-- Título -->
       <div style="text-align: center; margin-top: 20px;">
         <div class="logo-icone" style="width: 48px; height: 48px; font-size: 22px; margin: 0 auto 16px;">S</div>
         <h1>Bem-vindo de volta</h1>
         <p class="subtitulo">Entre com sua conta para conferir novos matches e quem está online no seu campus.</p>
       </div>
 
-      <!-- Formulário -->
-      <form action="#">
+      <form onsubmit="event.preventDefault(); irParaTela('tela-splash');">
         <div class="campo">
           <label>E-mail</label>
           <input type="email" placeholder="voce@aluno.senai.br" required>
@@ -218,21 +275,20 @@
 
       <p style="text-align: center; color: #999; font-size: 12px; margin: 14px 0;">ou</p>
 
-      <button type="button" class="btn-branco">🛡 Usar e-mail SENAI</button>
+      <button type="button" onclick="irParaTela('tela-splash')" class="btn-branco">🛡 Usar e-mail SENAI</button>
     </div>
 
     <p class="texto-rodape">
-      Primeira vez por aqui? <a href="cadastro1.html">Crie sua conta</a>
+      Primeira vez por aqui? <a href="#" onclick="event.preventDefault(); irParaTela('tela-cadastro1');">Crie sua conta</a>
     </p>
   </div>
 
-  <div class="celular celular-escuro">
-    <!-- Topo -->
+  <!-- TELA 6: SPLASH ESCURA -->
+  <div id="tela-splash" class="celular celular-escuro">
     <div style="padding-top: 12px;">
-      <span class="badge-translúcida">♥ Comunidade SENAI</span>
+      <span class="badge-translucida">♥ Comunidade SENAI</span>
     </div>
 
-    <!-- Centro -->
     <div>
       <div style="width: 76px; height: 76px; background-color: var(--color-white); color: var(--segundary-vinho); border-radius: 22px; font-family: var(--font-h); font-size: 38px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">
         S
@@ -241,16 +297,15 @@
       <p style="color: var(--tertiary-salmao); font-size: 14px;">Conexões reais no seu SENAI</p>
     </div>
 
-    <!-- Rodapé -->
     <div style="padding-bottom: 12px;">
-      <a href="carregando.html" style="color: var(--tertiary-anemia); text-decoration: none; font-size: 13px;">
-        Iniciando o app...
+      <a href="#" onclick="event.preventDefault(); irParaTela('tela-carregando');" style="color: var(--tertiary-anemia); text-decoration: none; font-size: 13px;">
+        Iniciando o app... (clique para continuar)
       </a>
     </div>
   </div>
 
-  <div class="celular" style="text-align: center;">
-    <!-- Topo -->
+  <!-- TELA 7: CARREGANDO CAMPUS -->
+  <div id="tela-carregando" class="celular" style="text-align: center;">
     <div class="topo" style="justify-content: center;">
       <div class="logo-area">
         <div class="logo-icone">S</div>
@@ -258,7 +313,6 @@
       </div>
     </div>
 
-    <!-- Centro -->
     <div>
       <div class="logo-icone" style="width: 60px; height: 60px; font-size: 28px; border-radius: 18px; margin: 0 auto 18px;">
         ♥
@@ -266,7 +320,6 @@
       <h1>Entrando no seu campus...</h1>
       <p class="subtitulo">Preparando os perfis e novidades da sua unidade para o intervalo de hoje.</p>
 
-      <!-- Card de Progresso -->
       <div style="background-color: var(--color-white); border: 1px solid var(--tertiary-anemia); border-radius: 16px; padding: 18px; text-align: left;">
         <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700;">
           <span>Sincronizando</span>
@@ -283,74 +336,202 @@
       </div>
     </div>
 
-    <!-- Rodapé -->
     <div>
-      <a href="descobrir.html" class="btn-vinho">Ir para o app →</a>
+      <button onclick="irParaTela('tela-descobrir')" class="btn-vinho">Ir para o app →</button>
       <p class="texto-rodape">Dica: responda com seu curso favorito para aumentar suas chances de match.</p>
     </div>
   </div>
-
-   <div class="celular">
-    <!-- Topo -->
-    <div class="topo" style="margin-bottom: 12px;">
-      <div class="logo-area">
-        <div class="logo-icone">S</div>
-        <span>Senamora</span>
-      </div>
-      <span class="etiqueta">📍 SENAI Brás</span>
-    </div>
-
-    <!-- Filtros -->
-    <div class="opcoes-grid" style="margin-bottom: 14px;">
-      <span class="opcao-btn ativo" style="padding: 6px; font-size: 12px;">Todos</span>
-      <span class="opcao-btn" style="padding: 6px; font-size: 12px;">Romance</span>
-      <span class="opcao-btn" style="padding: 6px; font-size: 12px;">Amizade</span>
-    </div>
-
-    <!-- Card Principal -->
-    <div class="card-perfil">
-      <img src="https://unsplash.com" alt="Sophia Florence">
-      <div class="card-gradiente">
-        <div>
-          <span class="tag-objetivo">♥ Procurando: Amizade</span>
-          <span style="font-size: 11px; margin-left: 8px; color: var(--tertiary-anemia);">Turno: Manhã</span>
+Parte 2 de 2 (Cole logo abaixo da Parte 1 — Telas 8 a 13 + JavaScript)
+HTML
+  <!-- TELA 8: DESCOBRIR (SWIPE) -->
+  <div id="tela-descobrir" class="celular">
+    <div>
+      <div class="topo" style="margin-bottom: 12px;">
+        <div class="logo-area">
+          <div class="logo-icone">S</div>
+          <span>Senamora</span>
         </div>
+        <span class="etiqueta">📍 SENAI Brás</span>
+      </div>
 
-        <h2 style="font-family: var(--font-h); font-size: 24px; margin-top: 4px;">Sophia Florence, 19</h2>
-        <p style="font-size: 12px; color: var(--tertiary-salmao); margin-bottom: 8px;">Marketing · SENAI Brás</p>
-        <p style="font-size: 12px; line-height: 1.4; color: var(--color-white);">
-          Sempre com café na mão entre uma aula de prototipagem e outra. Topa um papo no pátio?
-        </p>
+      <div class="opcoes-grid grupo-unico" style="margin-bottom: 14px;">
+        <span class="opcao-btn ativo" style="padding: 6px 12px; font-size: 12px;">Todos</span>
+        <span class="opcao-btn" style="padding: 6px 12px; font-size: 12px;">Romance</span>
+        <span class="opcao-btn" style="padding: 6px 12px; font-size: 12px;">Amizade</span>
+      </div>
 
-        <div class="tags-interesses">
-          <span class="tag-pill">Prototipagem 3D</span>
-          <span class="tag-pill">Café</span>
-          <span class="tag-pill">Projeto integrador</span>
+      <div class="card-perfil" onclick="irParaTela('tela-perfil-detalhe')">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop" alt="Sophia Florence">
+        <div class="card-gradiente">
+          <div>
+            <span class="tag-objetivo">♥ Procurando: Amizade</span>
+            <span style="font-size: 11px; margin-left: 8px; color: var(--tertiary-anemia);">Turno: Manhã</span>
+          </div>
+
+          <h2 style="font-family: var(--font-h); font-size: 24px; margin-top: 4px;">Sophia Florence, 19</h2>
+          <p style="font-size: 12px; color: var(--tertiary-salmao); margin-bottom: 8px;">Marketing · SENAI Brás</p>
+          <p style="font-size: 12px; line-height: 1.4; color: var(--color-white);">
+            Sempre com café na mão entre uma aula de prototipagem e outra. Topa um papo no pátio?
+          </p>
+
+          <div class="tags-interesses">
+            <span class="tag-pill">Prototipagem 3D</span>
+            <span class="tag-pill">Café</span>
+            <span class="tag-pill">Projeto integrador</span>
+          </div>
         </div>
+      </div>
+
+      <div class="acoes-swipe">
+        <button onclick="irParaTela('tela-descobrir')" class="btn-passar" title="Passar">✕</button>
+        <button onclick="irParaTela('tela-match')" class="btn-like" title="Curtir">♥</button>
       </div>
     </div>
 
-    <!-- Botões de Ação -->
-    <div class="acoes-swipe">
-      <a href="descobrir.html" class="btn-passar" title="Passar">✕</a>
-      <a href="match.html" class="btn-like" title="Curtir">♥</a>
-    </div>
-
-    <!-- Menu Inferior -->
     <nav class="menu-inferior">
-      <a href="descobrir.html" class="menu-item ativo">🔥<span>Descobrir</span></a>
-      <a href="match.html" class="menu-item">♥<span>Matches</span></a>
-      <a href="#" class="menu-item">💬<span>Conversas</span></a>
-      <a href="#" class="menu-item">👤<span>Perfil</span></a>
+      <a onclick="irParaTela('tela-descobrir')" class="menu-item ativo">🔥<span>Descobrir</span></a>
+      <a onclick="irParaTela('tela-match')" class="menu-item">♥<span>Matches</span></a>
+      <a onclick="irParaTela('tela-conversas')" class="menu-item">💬<span>Conversas</span></a>
+      <a onclick="irParaTela('tela-meu-perfil')" class="menu-item">👤<span>Perfil</span></a>
     </nav>
   </div>
 
-  <div class="celular">
-    <!-- Topo do Chat -->
+  <!-- TELA 9: DEU MATCH! -->
+  <div id="tela-match" class="celular celular-escuro">
+    <div class="topo">
+      <div class="logo-area" style="color: var(--color-white);">
+        <div class="logo-icone" style="background-color: var(--primary-macaamor);">S</div>
+        <span>Senamora</span>
+      </div>
+      <a href="#" onclick="event.preventDefault(); irParaTela('tela-descobrir');" style="color: var(--color-white); text-decoration: none; font-size: 18px;">✕</a>
+    </div>
+
+    <div>
+      <span class="badge-translucida">📍 SENAI Brás · Modo Romance</span>
+
+      <div class="match-fotos">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop" alt="Você">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&auto=format&fit=crop" alt="Sophia">
+      </div>
+
+      <h1 style="color: var(--color-white); font-size: 32px; margin-bottom: 10px;">Deu Match!</h1>
+      <p style="font-size: 14px; color: var(--tertiary-anemia); line-height: 1.4; max-width: 280px; margin: 0 auto 20px;">
+        Você e <strong style="color: var(--color-white);">Sophia</strong> curtiram um ao outro. Quebre o gelo antes do próximo intervalo.
+      </p>
+
+      <div style="display: flex; gap: 8px; background-color: rgba(255,255,255,0.12); padding: 6px; border-radius: 14px; margin-bottom: 16px;">
+        <input 
+          type="text" 
+          placeholder="Mande um oi para Sophia..." 
+          style="flex: 1; background: transparent; border: none; color: var(--color-white); padding: 8px 10px; font-size: 13px; outline: none;"
+        >
+        <button onclick="irParaTela('tela-chat')" style="background-color: var(--primary-rosababy); color: var(--color-white); border: none; border-radius: 10px; padding: 0 14px; font-weight: bold; cursor: pointer;">
+          ➤
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <button onclick="irParaTela('tela-chat')" class="btn-branco" style="color: var(--segundary-vinho); font-weight: 700; margin-bottom: 10px;">
+        💬 Ir para o chat
+      </button>
+      <a href="#" onclick="event.preventDefault(); irParaTela('tela-descobrir');" style="color: var(--tertiary-salmao); text-decoration: none; font-size: 13px; font-weight: 600;">
+        Continuar explorando
+      </a>
+    </div>
+  </div>
+
+  <!-- TELA 10: LISTA DE CONVERSAS -->
+  <div id="tela-conversas" class="celular">
+    <div>
+      <div class="topo">
+        <h1>Conversas</h1>
+        <span class="etiqueta">📍 SENAI Brás</span>
+      </div>
+
+      <div class="campo">
+        <input type="text" placeholder="🔍 Buscar por nome ou curso...">
+      </div>
+
+      <div class="opcoes-grid grupo-unico" style="margin-bottom: 16px;">
+        <span class="opcao-btn ativo" style="padding: 6px 12px; font-size: 12px;">Todos</span>
+        <span class="opcao-btn" style="padding: 6px 12px; font-size: 12px;">Romance</span>
+        <span class="opcao-btn" style="padding: 6px 12px; font-size: 12px;">Amizade</span>
+      </div>
+
+      <p style="font-size: 12px; font-weight: 700; margin-bottom: 10px;">Novos matches</p>
+      <div class="matches-row">
+        <div onclick="irParaTela('tela-chat')" class="match-avatar">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop" alt="Duda">
+          Duda
+        </div>
+        <div onclick="irParaTela('tela-chat')" class="match-avatar">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop" alt="Pedro">
+          Pedro
+        </div>
+        <div onclick="irParaTela('tela-chat')" class="match-avatar">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&auto=format&fit=crop" alt="Camila">
+          Camila
+        </div>
+        <div onclick="irParaTela('tela-chat')" class="match-avatar">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop" alt="Zé Felipe">
+          Zé Felipe
+        </div>
+      </div>
+
+      <p style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">Mensagens</p>
+
+      <div onclick="irParaTela('tela-chat')" class="chat-item">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop" alt="Duda">
+        <div class="chat-info">
+          <div class="chat-nome">
+            <span>Duda · Design</span>
+            <span style="font-size: 11px; color: var(--primary-macaamor);">20:42</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <p class="chat-msg">Fechou! Me manda o oi quando sair da sala.</p>
+            <span class="badge-nao-lida">1</span>
+          </div>
+        </div>
+      </div>
+
+      <div onclick="irParaTela('tela-chat')" class="chat-item">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop" alt="Pedro">
+        <div class="chat-info">
+          <div class="chat-nome">
+            <span>Pedro · Mecatrônica</span>
+            <span style="font-size: 11px; color: var(--tertiary-pessego);">19:15</span>
+          </div>
+          <p class="chat-msg">Qual laboratório você tá hoje?</p>
+        </div>
+      </div>
+
+      <div onclick="irParaTela('tela-chat')" class="chat-item">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&auto=format&fit=crop" alt="Camila">
+        <div class="chat-info">
+          <div class="chat-nome">
+            <span>Camila · Redes</span>
+            <span style="font-size: 11px; color: var(--tertiary-pessego);">Seg</span>
+          </div>
+          <p class="chat-msg">Boa prova! Depois conta como foi.</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="menu-inferior">
+      <a onclick="irParaTela('tela-descobrir')" class="menu-item">🔥<span>Descobrir</span></a>
+      <a onclick="irParaTela('tela-match')" class="menu-item">♥<span>Matches</span></a>
+      <a onclick="irParaTela('tela-conversas')" class="menu-item ativo">💬<span>Conversas</span></a>
+      <a onclick="irParaTela('tela-meu-perfil')" class="menu-item">👤<span>Perfil</span></a>
+    </nav>
+  </div>
+
+  <!-- TELA 11: CHAT INDIVIDUAL -->
+  <div id="tela-chat" class="celular">
     <div class="topo" style="border-bottom: 1px solid var(--tertiary-anemia); padding-bottom: 12px; margin-bottom: 10px;">
       <div style="display: flex; align-items: center; gap: 10px;">
-        <a href="conversas.html" class="voltar">←</a>
-        <img src="https://unsplash.com" alt="Duda" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;">
+        <button onclick="irParaTela('tela-conversas')" class="voltar">←</button>
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop" alt="Duda" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;">
         <div>
           <strong style="font-size: 14px; display: block;">Duda, 21</strong>
           <span style="font-size: 11px; color: var(--primary-macaamor);">● Online agora</span>
@@ -359,8 +540,7 @@
       <span class="etiqueta">♥ Amizade</span>
     </div>
 
-    <!-- Mensagens -->
-    <div class="mensagens-area">
+    <div id="lista-mensagens" class="mensagens-area">
       <div style="text-align: center; margin-bottom: 8px;">
         <span class="tag-rosa">♥ Match no SENAI Brás · Ontem</span>
       </div>
@@ -381,222 +561,36 @@
       </div>
 
       <div class="msg-enviada">
-        Fechou! Me manda o quando sair da sala.
+        Fechou! Me manda o oi quando sair da sala.
         <span class="msg-hora">20:42</span>
       </div>
     </div>
 
-    <!-- Caixa de envio -->
     <div style="display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--tertiary-anemia);">
       <input 
+        id="input-mensagem"
         type="text" 
         placeholder="Escreva uma mensagem..." 
+        onkeypress="if(event.key === 'Enter') enviarMensagem()"
         style="flex: 1; padding: 12px; border: 1px solid var(--tertiary-salmao); border-radius: 20px; font-size: 13px; outline: none;"
       >
-      <button style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--segundary-vinho); color: var(--color-white); border: none; font-size: 16px; cursor: pointer;">
+      <button onclick="enviarMensagem()" style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--segundary-vinho); color: var(--color-white); border: none; font-size: 16px; cursor: pointer;">
         ➤
       </button>
     </div>
   </div>
 
-  <div class="celular">
+  <!-- TELA 12: PERFIL DETALHADO (SOPHIA) -->
+  <div id="tela-perfil-detalhe" class="celular">
     <div>
-      <!-- Topo -->
       <div class="topo">
-        <h1>Conversas</h1>
-        <span class="etiqueta">📍 SENAI Brás</span>
-      </div>
-
-      <!-- Busca -->
-      <div class="campo">
-        <input type="text" placeholder="🔍 Buscar por nome ou curso...">
-      </div>
-
-      <!-- Filtros -->
-      <div class="opcoes-grid" style="margin-bottom: 16px;">
-        <span class="opcao-btn ativo" style="padding: 6px; font-size: 12px;">Todos</span>
-        <span class="opcao-btn" style="padding: 6px; font-size: 12px;">Romance</span>
-        <span class="opcao-btn" style="padding: 6px; font-size: 12px;">Amizade</span>
-      </div>
-
-      <!-- Novos Matches -->
-      <p style="font-size: 12px; font-weight: 700; margin-bottom: 10px;">Novos matches</p>
-      <div class="matches-row">
-        <a href="chat.html" class="match-avatar">
-          <img src="https://unsplash.com" alt="Duda">
-          Duda
-        </a>
-        <a href="chat.html" class="match-avatar">
-          <img src="https://unsplash.com" alt="Pedro">
-          Pedro
-        </a>
-        <a href="chat.html" class="match-avatar">
-          <img src="https://unsplash.com" alt="Camila">
-          Camila
-        </a>
-        <a href="chat.html" class="match-avatar">
-          <img src="https://unsplash.com" alt="Zé Felipe">
-          Zé Felipe
-        </a>
-      </div>
-
-      <!-- Lista de Mensagens -->
-      <p style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">Mensagens</p>
-
-      <a href="chat.html" class="chat-item">
-        <img src="https://unsplash.com" alt="Duda">
-        <div class="chat-info">
-          <div class="chat-nome">
-            <span>Duda · Design</span>
-            <span style="font-size: 11px; color: var(--primary-macaamor);">20:42</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <p class="chat-msg">Fechou! Me manda o quando sair da sala.</p>
-            <span class="badge-nao-lida">1</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="chat.html" class="chat-item">
-        <img src="https://unsplash.com" alt="Pedro">
-        <div class="chat-info">
-          <div class="chat-nome">
-            <span>Pedro · Mecatrônica</span>
-            <span style="font-size: 11px; color: var(--tertiary-pessego);">19:15</span>
-          </div>
-          <p class="chat-msg">Qual laboratório você tá hoje?</p>
-        </div>
-      </a>
-
-      <a href="chat.html" class="chat-item">
-        <img src="https://unsplash.com" alt="Camila">
-        <div class="chat-info">
-          <div class="chat-nome">
-            <span>Camila · Redes</span>
-            <span style="font-size: 11px; color: var(--tertiary-pessego);">Seg</span>
-          </div>
-          <p class="chat-msg">Boa prova! Depois conta como foi.</p>
-        </div>
-      </a>
-    </div>
-
-    <!-- Menu Inferior -->
-    <nav class="menu-inferior">
-      <a href="descobrir.html" class="menu-item">🔥<span>Descobrir</span></a>
-      <a href="match.html" class="menu-item">♥<span>Matches</span></a>
-      <a href="conversas.html" class="menu-item ativo">💬<span>Conversas</span></a>
-      <a href="meu-perfil.html" class="menu-item">👤<span>Perfil</span></a>
-    </nav>
-  </div>
-
-   <div class="celular celular-escuro">
-    <!-- Topo -->
-    <div class="topo">
-      <div class="logo-area" style="color: var(--color-white);">
-        <div class="logo-icone" style="background-color: var(--primary-macaamor);">S</div>
-        <span>Senamora</span>
-      </div>
-      <a href="descobrir.html" style="color: var(--color-white); text-decoration: none; font-size: 18px;">✕</a>
-    </div>
-
-    <!-- Conteúdo Central -->
-    <div>
-      <span class="badge-translúcida">📍 SENAI Brás · Modo Romance</span>
-
-      <div class="match-fotos">
-        <img src="https://unsplash.com" alt="Você">
-        <img src="https://unsplash.com" alt="Sophia">
-      </div>
-
-      <h1 style="color: var(--color-white); font-size: 32px; margin-bottom: 10px;">Deu Match!</h1>
-      <p style="font-size: 14px; color: var(--tertiary-anemia); line-height: 1.4; max-width: 280px; margin: 0 auto 20px;">
-        Você e <strong style="color: var(--color-white);">Sophia</strong> curtiram um ao outro. Quebre o gelo antes do próximo intervalo.
-      </p>
-
-      <!-- Mensagem Rápida -->
-      <div style="display: flex; gap: 8px; background-color: rgba(255,255,255,0.12); padding: 6px; border-radius: 14px; margin-bottom: 16px;">
-        <input 
-          type="text" 
-          placeholder="Mande um oi para Sophia..." 
-          style="flex: 1; background: transparent; border: none; color: var(--color-white); padding: 8px 10px; font-size: 13px; outline: none;"
-        >
-        <button style="background-color: var(--primary-rosababy); color: var(--color-white); border: none; border-radius: 10px; padding: 0 14px; font-weight: bold; cursor: pointer;">
-          ➤
-        </button>
-      </div>
-    </div>
-
-    <!-- Botões de Ação -->
-    <div>
-      <a href="#" class="btn-branco" style="color: var(--segundary-vinho); font-weight: 700; margin-bottom: 10px;">
-        💬 Ir para o chat
-      </a>
-      <a href="descobrir.html" style="color: var(--tertiary-salmao); text-decoration: none; font-size: 13px; font-weight: 600;">
-        Continuar explorando
-      </a>
-    </div>
-  </div>
-
-  <div class="celular celular-escuro">
-    <!-- Topo -->
-    <div class="topo">
-      <div class="logo-area" style="color: var(--color-white);">
-        <div class="logo-icone" style="background-color: var(--primary-macaamor);">S</div>
-        <span>Senamora</span>
-      </div>
-      <a href="descobrir.html" style="color: var(--color-white); text-decoration: none; font-size: 18px;">✕</a>
-    </div>
-
-    <!-- Conteúdo Central -->
-    <div>
-      <span class="badge-translúcida">📍 SENAI Brás · Modo Romance</span>
-
-      <div class="match-fotos">
-        <img src="https://unsplash.com" alt="Você">
-        <img src="https://unsplash.com" alt="Sophia">
-      </div>
-
-      <h1 style="color: var(--color-white); font-size: 32px; margin-bottom: 10px;">Deu Match!</h1>
-      <p style="font-size: 14px; color: var(--tertiary-anemia); line-height: 1.4; max-width: 280px; margin: 0 auto 20px;">
-        Você e <strong style="color: var(--color-white);">Sophia</strong> curtiram um ao outro. Quebre o gelo antes do próximo intervalo.
-      </p>
-
-      <!-- Mensagem Rápida -->
-      <div style="display: flex; gap: 8px; background-color: rgba(255,255,255,0.12); padding: 6px; border-radius: 14px; margin-bottom: 16px;">
-        <input 
-          type="text" 
-          placeholder="Mande um oi para Sophia..." 
-          style="flex: 1; background: transparent; border: none; color: var(--color-white); padding: 8px 10px; font-size: 13px; outline: none;"
-        >
-        <button style="background-color: var(--primary-rosababy); color: var(--color-white); border: none; border-radius: 10px; padding: 0 14px; font-weight: bold; cursor: pointer;">
-          ➤
-        </button>
-      </div>
-    </div>
-
-    <!-- Botões de Ação -->
-    <div>
-      <a href="#" class="btn-branco" style="color: var(--segundary-vinho); font-weight: 700; margin-bottom: 10px;">
-        💬 Ir para o chat
-      </a>
-      <a href="descobrir.html" style="color: var(--tertiary-salmao); text-decoration: none; font-size: 13px; font-weight: 600;">
-        Continuar explorando
-      </a>
-    </div>
-  </div>
-
-  <div class="celular">
-    <div>
-      <!-- Topo -->
-      <div class="topo">
-        <a href="descobrir.html" class="voltar">←</a>
+        <button onclick="irParaTela('tela-descobrir')" class="voltar">←</button>
         <strong style="font-family: var(--font-h); font-size: 16px;">Perfil de Sophia</strong>
         <span class="etiqueta">♥ Amizade</span>
       </div>
 
-      <!-- Foto -->
       <img 
-        src="https://unsplash.com" 
+        src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop" 
         alt="Sophia" 
         style="width: 100%; height: 260px; object-fit: cover; border-radius: 18px; margin-bottom: 16px;"
       >
@@ -606,7 +600,6 @@
         Marketing · SENAI Suíço-Brasileira
       </p>
 
-      <!-- Sobre mim -->
       <div class="box-info">
         <strong style="font-size: 13px; display: block; margin-bottom: 6px;">Sobre mim</strong>
         <p style="font-size: 13px; color: var(--segundary-blush); line-height: 1.45;">
@@ -614,7 +607,6 @@
         </p>
       </div>
 
-      <!-- Unidade e Semestre -->
       <div class="opcoes-grid" style="margin-bottom: 14px;">
         <div class="box-info" style="flex: 1; margin-bottom: 0;">
           <span style="font-size: 11px; color: var(--tertiary-pessego);">Unidade</span>
@@ -626,7 +618,6 @@
         </div>
       </div>
 
-      <!-- Interesses -->
       <strong style="font-size: 13px; display: block; margin-bottom: 8px;">Interesses</strong>
       <div class="opcoes-grid" style="margin-bottom: 20px;">
         <span class="tag-rosa">Prototipagem 3D</span>
@@ -636,11 +627,101 @@
       </div>
     </div>
 
-    <!-- Botões de Ação -->
     <div class="acoes-swipe" style="margin-bottom: 0;">
-      <a href="descobrir.html" class="btn-passar">✕</a>
-      <a href="match.html" class="btn-like">♥</a>
+      <button onclick="irParaTela('tela-descobrir')" class="btn-passar">✕</button>
+      <button onclick="irParaTela('tela-match')" class="btn-like">♥</button>
     </div>
   </div>
+
+  <!-- TELA 13: MEU PERFIL -->
+  <div id="tela-meu-perfil" class="celular">
+    <div>
+      <div class="topo">
+        <h1 style="font-size: 20px; margin:0;">Meu Perfil</h1>
+        <span class="etiqueta">Editando</span>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 18px;">
+        <img 
+          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop" 
+          alt="Minha foto" 
+          style="width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-rosababy); margin-bottom: 8px;"
+        >
+        <h2 style="font-size: 20px;">Virgínia, 20</h2>
+        <span style="font-size: 12px; color: var(--segundary-blush);">Sistemas · SENAI Brás</span>
+      </div>
+
+      <div class="box-info">
+        <strong style="font-size: 12.5px; display: block; margin-bottom: 6px;">Sobre mim</strong>
+        <p style="font-size: 12.5px; color: var(--segundary-blush); line-height: 1.4;">
+          Desenvolvendo o TCC no laboratório de informática. Sempre pronta para um café no intervalo!
+        </p>
+      </div>
+
+      <div class="box-info">
+        <strong style="font-size: 12.5px; display: block; margin-bottom: 8px;">Preferências de busca</strong>
+        <div class="opcoes-grid grupo-unico">
+          <span class="opcao-btn ativo">Romance</span>
+          <span class="opcao-btn">Amizade</span>
+          <span class="opcao-btn">Os dois</span>
+        </div>
+      </div>
+
+      <button onclick="irParaTela('tela-landing')" class="btn-branco" style="margin-top: 10px; color: var(--primary-macaamor);">
+        Sair da conta
+      </button>
+    </div>
+
+    <nav class="menu-inferior">
+      <a onclick="irParaTela('tela-descobrir')" class="menu-item">🔥<span>Descobrir</span></a>
+      <a onclick="irParaTela('tela-match')" class="menu-item">♥<span>Matches</span></a>
+      <a onclick="irParaTela('tela-conversas')" class="menu-item">💬<span>Conversas</span></a>
+      <a onclick="irParaTela('tela-meu-perfil')" class="menu-item ativo">👤<span>Perfil</span></a>
+    </nav>
+  </div>
+
+  <script>
+    function irParaTela(idTela) {
+      document.querySelectorAll('.celular').forEach(tela => {
+        tela.classList.remove('ativa');
+      });
+      const proxima = document.getElementById(idTela);
+      if (proxima) {
+        proxima.classList.add('ativa');
+        window.scrollTo(0, 0);
+      }
+    }
+
+    document.querySelectorAll('.grupo-unico .opcao-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        this.parentElement.querySelectorAll('.opcao-btn').forEach(b => b.classList.remove('ativo'));
+        this.classList.add('ativo');
+      });
+    });
+
+    document.querySelectorAll('.grupo-multiplo .opcao-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        this.classList.toggle('ativo');
+      });
+    });
+
+    function enviarMensagem() {
+      const input = document.getElementById('input-mensagem');
+      const texto = input.value.trim();
+      if (!texto) return;
+
+      const lista = document.getElementById('lista-mensagens');
+      const agora = new Date();
+      const hora = agora.getHours().toString().padStart(2, '0') + ':' + agora.getMinutes().toString().padStart(2, '0');
+
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'msg-enviada';
+      msgDiv.innerHTML = `${texto}<span class="msg-hora">${hora}</span>`;
+
+      lista.appendChild(msgDiv);
+      lista.scrollTop = lista.scrollHeight;
+      input.value = '';
+    }
+  </script>
 </body>
 </html>
