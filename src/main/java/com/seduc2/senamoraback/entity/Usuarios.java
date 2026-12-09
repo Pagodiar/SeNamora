@@ -32,10 +32,6 @@ public class Usuarios {
     private String bio;
     @NotNull
     @Size (min = 2)
-    @CollectionTable(
-            name = "usuario_interesses",
-            joinColumns = @JoinColumn(name = "usuario_id")
-    )
     private Interesses interesses;
 
     public Usuarios(){}
