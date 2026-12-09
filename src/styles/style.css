@@ -580,3 +580,163 @@ h1 {
   align-items: center;
   justify-content: center;
 }
+
+/* =========================================
+   AVISO DE RECUSA E ESTADO VAZIO
+   ========================================= */
+.toast-recusa {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--segundary-sangue);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+.toast-recusa.visivel {
+  opacity: 1;
+}
+
+.estado-vazio {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 440px;
+  background-color: var(--color-white);
+  border: 1.5px dashed var(--tertiary-salmao);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.estado-vazio.visivel {
+  display: flex;
+}
+
+/* =========================================
+   UPLOAD DE FOTOS NO CADASTRO
+   ========================================= */
+.foto-slot {
+  width: 31%;
+  height: 120px;
+  border: 2px dashed var(--tertiary-salmao);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--segundary-blush);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-white);
+  transition: 0.2s;
+}
+
+.foto-slot:hover {
+  background-color: var(--tertiary-anemia);
+}
+
+.foto-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.btn-remover-foto {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: rgba(89, 13, 34, 0.85);
+  color: var(--color-white);
+  border: none;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================
+   ANIMAÇÃO DE RECUSAR (BOTÃO X)
+   ========================================= */
+.card-perfil {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.card-perfil.recusando {
+  transform: translateX(-120%) rotate(-10deg);
+  opacity: 0;
+}
+
+.toast-recusa {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--segundary-sangue);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+.toast-recusa.visivel {
+  opacity: 1;
+}
+
+.estado-vazio {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 440px;
+  background-color: var(--color-white);
+  border: 1.5px dashed var(--tertiary-salmao);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.estado-vazio.visivel {
+  display: flex;
+}
+
+/* =========================================
+       UPLOAD DE FOTOS E BOTÃO X (RECUSAR)
+       ========================================= */
+    .foto-slot { width: 31%; height: 120px; border: 2px dashed var(--tertiary-salmao); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--segundary-blush); font-size: 12px; font-weight: 600; cursor: pointer; position: relative; overflow: hidden; background-color: var(--color-white); transition: 0.2s; }
+    .foto-slot:hover { background-color: var(--tertiary-anemia); }
+    .foto-slot img { width: 100%; height: 100%; object-fit: cover; }
+    .btn-remover-foto { position: absolute; top: 5px; right: 5px; width: 22px; height: 22px; border-radius: 50%; background-color: rgba(89, 13, 34, 0.85); color: var(--color-white); border: none; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+    .card-perfil { transition: transform 0.3s ease, opacity 0.3s ease; }
+    .card-perfil.recusando { transform: translateX(-120%) rotate(-10deg); opacity: 0; }
+    .toast-recusa { position: absolute; top: 72px; left: 50%; transform: translateX(-50%); background-color: var(--segundary-sangue); color: var(--color-white); font-size: 12px; font-weight: 600; padding: 8px 16px; border-radius: 20px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 20; white-space: nowrap; }
+    .toast-recusa.visivel { opacity: 1; }
+    .estado-vazio { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 440px; background-color: var(--color-white); border: 1.5px dashed var(--tertiary-salmao); border-radius: 24px; padding: 24px; }
+    .estado-vazio.visivel { display: flex; }

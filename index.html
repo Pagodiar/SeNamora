@@ -336,11 +336,11 @@
     </div>
   </div>
 
-  <!-- TELA 4: CADASTRO PASSO 2 DE 2 -->
+ <!-- TELA 4: CADASTRO PASSO 2 DE 2 -->
   <div id="tela-cadastro2" class="celular">
     <div>
       <div class="topo">
-        <button onclick="irParaTela('tela-cadastro1')" class="voltar">←</button>
+        <button type="button" onclick="irParaTela('tela-cadastro1')" class="voltar">←</button>
         <div class="logo-area">
           <div class="logo-icone">S</div>
           <span>Senamora</span>
@@ -352,19 +352,20 @@
       <p class="subtitulo">Adicione suas fotos, uma bio rápida e escolha seus interesses.</p>
 
       <div class="campo">
-        <label>Suas fotos (1 / 3 adicionada)</label>
-        <div class="opcoes-grid">
-          <img 
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop" 
-            alt="Foto"
-            style="width: 31%; height: 120px; object-fit: cover; border-radius: 10px;"
-          >
-          <div style="width: 31%; height: 120px; border: 2px dashed #CCC; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #888; font-size: 12px;">
-            + Adicionar
-          </div>
-          <div style="width: 31%; height: 120px; border: 2px dashed #CCC; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #888; font-size: 12px;">
-            + Adicionar
-          </div>
+        <label id="contador-fotos">Suas fotos (0 / 3 adicionadas)</label>
+
+        <input 
+          type="file" 
+          id="input-foto-perfil" 
+          accept="image/*" 
+          style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden;" 
+          onchange="processarFotoSelecionada(event)"
+        >
+
+        <div id="grade-fotos-cadastro" class="opcoes-grid">
+          <label for="input-foto-perfil" class="foto-slot" onclick="slotAtual = 0">+ Adicionar</label>
+          <label for="input-foto-perfil" class="foto-slot" onclick="slotAtual = 1">+ Adicionar</label>
+          <label for="input-foto-perfil" class="foto-slot" onclick="slotAtual = 2">+ Adicionar</label>
         </div>
       </div>
 
@@ -387,7 +388,7 @@
     </div>
 
     <div>
-      <button onclick="irParaTela('tela-splash')" class="btn-vinho">✓ Finalizar cadastro</button>
+      <button type="button" onclick="irParaTela('tela-splash')" class="btn-vinho">✓ Finalizar cadastro</button>
       <p class="texto-rodape"><a href="#" onclick="event.preventDefault(); irParaTela('tela-splash');" style="color: #888;">Pular por enquanto</a></p>
     </div>
   </div>
@@ -492,62 +493,8 @@
       <p class="texto-rodape">Dica: responda com seu curso favorito para aumentar suas chances de match.</p>
     </div>
   </div>
-Parte 2 de 2 (Cole logo abaixo da Parte 1 — Telas 8 a 13 + JavaScript)
-HTML
-  <!-- TELA 8: DESCOBRIR (SWIPE) -->
-  <div id="tela-descobrir" class="celular">
-    <div>
-      <div class="topo" style="margin-bottom: 12px;">
-        <div class="logo-area">
-          <div class="logo-icone">S</div>
-          <span>Senamora</span>
-        </div>
-        <span class="etiqueta">📍 SENAI Brás</span>
-      </div>
 
-      <div class="opcoes-grid grupo-unico" style="margin-bottom: 14px;">
-        <span class="opcao-btn ativo" style="padding: 6px 12px; font-size: 12px;">Todos</span>
-        <span class="opcao-btn" style="padding: 6px 12px; font-size: 12px;">Romance</span>
-        <span class="opcao-btn" style="padding: 6px 12px; font-size: 12px;">Amizade</span>
-      </div>
-
-      <div class="card-perfil" onclick="irParaTela('tela-perfil-detalhe')">
-        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop" alt="Sophia Florence">
-        <div class="card-gradiente">
-          <div>
-            <span class="tag-objetivo">♥ Procurando: Amizade</span>
-            <span style="font-size: 11px; margin-left: 8px; color: var(--tertiary-anemia);">Turno: Manhã</span>
-          </div>
-
-          <h2 style="font-family: var(--font-h); font-size: 24px; margin-top: 4px;">Sophia Florence, 19</h2>
-          <p style="font-size: 12px; color: var(--tertiary-salmao); margin-bottom: 8px;">Marketing · SENAI Brás</p>
-          <p style="font-size: 12px; line-height: 1.4; color: var(--color-white);">
-            Sempre com café na mão entre uma aula de prototipagem e outra. Topa um papo no pátio?
-          </p>
-
-          <div class="tags-interesses">
-            <span class="tag-pill">Prototipagem 3D</span>
-            <span class="tag-pill">Café</span>
-            <span class="tag-pill">Projeto integrador</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="acoes-swipe">
-        <button onclick="irParaTela('tela-descobrir')" class="btn-passar" title="Passar">✕</button>
-        <button onclick="irParaTela('tela-match')" class="btn-like" title="Curtir">♥</button>
-      </div>
-    </div>
-
-    <nav class="menu-inferior">
-      <a onclick="irParaTela('tela-descobrir')" class="menu-item ativo">🔥<span>Descobrir</span></a>
-      <a onclick="irParaTela('tela-match')" class="menu-item">♥<span>Matches</span></a>
-      <a onclick="irParaTela('tela-conversas')" class="menu-item">💬<span>Conversas</span></a>
-      <a onclick="irParaTela('tela-meu-perfil')" class="menu-item">👤<span>Perfil</span></a>
-    </nav>
-  </div>
-
-  <!-- TELA 9: DEU MATCH! -->
+<!-- TELA 9: DEU MATCH! (DINÂMICO COM A PESSOA CURTIDA) -->
   <div id="tela-match" class="celular celular-escuro">
     <div class="topo">
       <div class="logo-area" style="color: var(--color-white);">
@@ -558,41 +505,31 @@ HTML
     </div>
 
     <div>
-      <span class="badge-translucida">📍 SENAI Brás · Modo Romance</span>
+      <span id="match-badge" class="badge-translucida">📍 SENAI Brás · Novo Match</span>
 
       <div class="match-fotos">
-        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop" alt="Você">
-        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&auto=format&fit=crop" alt="Sophia">
+        <img id="match-minha-foto" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop" alt="Você">
+        <img id="match-pessoa-foto" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&auto=format&fit=crop" alt="Match">
       </div>
 
       <h1 style="color: var(--color-white); font-size: 32px; margin-bottom: 10px;">Deu Match!</h1>
       <p style="font-size: 14px; color: var(--tertiary-anemia); line-height: 1.4; max-width: 280px; margin: 0 auto 20px;">
-        Você e <strong style="color: var(--color-white);">Sophia</strong> curtiram um ao outro. Quebre o gelo antes do próximo intervalo.
+        Você e <strong id="match-pessoa-nome" style="color: var(--color-white);">Sophia</strong> curtiram um ao outro. Quebre o gelo antes do próximo intervalo.
       </p>
 
       <div style="display: flex; gap: 8px; background-color: rgba(255,255,255,0.12); padding: 6px; border-radius: 14px; margin-bottom: 16px;">
-        <input 
-          type="text" 
-          placeholder="Mande um oi para Sophia..." 
-          style="flex: 1; background: transparent; border: none; color: var(--color-white); padding: 8px 10px; font-size: 13px; outline: none;"
-        >
-        <button onclick="irParaTela('tela-chat')" style="background-color: var(--primary-rosababy); color: var(--color-white); border: none; border-radius: 10px; padding: 0 14px; font-weight: bold; cursor: pointer;">
-          ➤
-        </button>
+        <input id="input-match-rapido" type="text" placeholder="Mande um oi..." onkeypress="if(event.key === 'Enter') enviarMensagemDoMatch()" style="flex: 1; background: transparent; border: none; color: var(--color-white); padding: 8px 10px; font-size: 13px; outline: none;">
+        <button type="button" onclick="enviarMensagemDoMatch()" style="background-color: var(--primary-rosababy); color: var(--color-white); border: none; border-radius: 10px; padding: 0 14px; font-weight: bold; cursor: pointer;">➤</button>
       </div>
     </div>
 
     <div>
-      <button onclick="irParaTela('tela-chat')" class="btn-branco" style="color: var(--segundary-vinho); font-weight: 700; margin-bottom: 10px;">
-        💬 Ir para o chat
-      </button>
-      <a href="#" onclick="event.preventDefault(); irParaTela('tela-descobrir');" style="color: var(--tertiary-salmao); text-decoration: none; font-size: 13px; font-weight: 600;">
-        Continuar explorando
-      </a>
+      <button type="button" onclick="abrirChatDoMatch()" class="btn-branco" style="color: var(--segundary-vinho); font-weight: 700; margin-bottom: 10px;">💬 Ir para o chat</button>
+      <a href="#" onclick="event.preventDefault(); irParaTela('tela-descobrir');" style="color: var(--tertiary-salmao); text-decoration: none; font-size: 13px; font-weight: 600;">Continuar explorando</a>
     </div>
   </div>
 
-  <!-- TELA 10: LISTA DE CONVERSAS -->
+  <!-- TELA 10: LISTA DE CONVERSAS (GERADA AUTOMATICAMENTE) -->
   <div id="tela-conversas" class="celular">
     <div>
       <div class="topo">
@@ -601,7 +538,7 @@ HTML
       </div>
 
       <div class="campo">
-        <input type="text" placeholder="🔍 Buscar por nome ou curso...">
+        <input id="busca-conversa" type="text" oninput="renderizarConversas()" placeholder="🔍 Buscar por nome ou curso...">
       </div>
 
       <div class="opcoes-grid grupo-unico" style="margin-bottom: 16px;">
@@ -611,62 +548,10 @@ HTML
       </div>
 
       <p style="font-size: 12px; font-weight: 700; margin-bottom: 10px;">Novos matches</p>
-      <div class="matches-row">
-        <div onclick="irParaTela('tela-chat')" class="match-avatar">
-          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop" alt="Duda">
-          Duda
-        </div>
-        <div onclick="irParaTela('tela-chat')" class="match-avatar">
-          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop" alt="Pedro">
-          Pedro
-        </div>
-        <div onclick="irParaTela('tela-chat')" class="match-avatar">
-          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&auto=format&fit=crop" alt="Camila">
-          Camila
-        </div>
-        <div onclick="irParaTela('tela-chat')" class="match-avatar">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop" alt="Zé Felipe">
-          Zé Felipe
-        </div>
-      </div>
+      <div id="lista-novos-matches" class="matches-row"></div>
 
       <p style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">Mensagens</p>
-
-      <div onclick="irParaTela('tela-chat')" class="chat-item">
-        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop" alt="Duda">
-        <div class="chat-info">
-          <div class="chat-nome">
-            <span>Duda · Design</span>
-            <span style="font-size: 11px; color: var(--primary-macaamor);">20:42</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <p class="chat-msg">Fechou! Me manda o oi quando sair da sala.</p>
-            <span class="badge-nao-lida">1</span>
-          </div>
-        </div>
-      </div>
-
-      <div onclick="irParaTela('tela-chat')" class="chat-item">
-        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop" alt="Pedro">
-        <div class="chat-info">
-          <div class="chat-nome">
-            <span>Pedro · Mecatrônica</span>
-            <span style="font-size: 11px; color: var(--tertiary-pessego);">19:15</span>
-          </div>
-          <p class="chat-msg">Qual laboratório você tá hoje?</p>
-        </div>
-      </div>
-
-      <div onclick="irParaTela('tela-chat')" class="chat-item">
-        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&auto=format&fit=crop" alt="Camila">
-        <div class="chat-info">
-          <div class="chat-nome">
-            <span>Camila · Redes</span>
-            <span style="font-size: 11px; color: var(--tertiary-pessego);">Seg</span>
-          </div>
-          <p class="chat-msg">Boa prova! Depois conta como foi.</p>
-        </div>
-      </div>
+      <div id="lista-chats-ativos"></div>
     </div>
 
     <nav class="menu-inferior">
@@ -677,110 +562,58 @@ HTML
     </nav>
   </div>
 
-  <!-- TELA 11: CHAT INDIVIDUAL -->
+  <!-- TELA 11: CHAT INDIVIDUAL DINÂMICO -->
   <div id="tela-chat" class="celular">
     <div class="topo" style="border-bottom: 1px solid var(--tertiary-anemia); padding-bottom: 12px; margin-bottom: 10px;">
       <div style="display: flex; align-items: center; gap: 10px;">
-        <button onclick="irParaTela('tela-conversas')" class="voltar">←</button>
-        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop" alt="Duda" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;">
+        <button type="button" onclick="irParaTela('tela-conversas'); renderizarConversas();" class="voltar">←</button>
+        <img id="chat-header-foto" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop" alt="Contato" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;">
         <div>
-          <strong style="font-size: 14px; display: block;">Duda, 21</strong>
-          <span style="font-size: 11px; color: var(--primary-macaamor);">● Online agora</span>
+          <strong id="chat-header-nome" style="font-size: 14px; display: block;">Duda, 21</strong>
+          <span id="chat-header-status" style="font-size: 11px; color: var(--primary-macaamor);">● Online agora</span>
         </div>
       </div>
-      <span class="etiqueta">♥ Amizade</span>
+      <span id="chat-header-tag" class="etiqueta">♥ Amizade</span>
     </div>
 
-    <div id="lista-mensagens" class="mensagens-area">
-      <div style="text-align: center; margin-bottom: 8px;">
-        <span class="tag-rosa">♥ Match no SENAI Brás · Ontem</span>
-      </div>
-
-      <div class="msg-recebida">
-        Oi! Vi que você também estuda à noite no Brás haha
-        <span class="msg-hora">20:35</span>
-      </div>
-
-      <div class="msg-enviada">
-        Sim!! Sobrevivendo à base de café do intervalo das 20h45 😂
-        <span class="msg-hora">20:36</span>
-      </div>
-
-      <div class="msg-recebida">
-        Nossa, total. Vai estar no pátio perto da oficina de prototipagem?
-        <span class="msg-hora">20:40</span>
-      </div>
-
-      <div class="msg-enviada">
-        Fechou! Me manda o oi quando sair da sala.
-        <span class="msg-hora">20:42</span>
-      </div>
-    </div>
+    <div id="lista-mensagens" class="mensagens-area"></div>
 
     <div style="display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--tertiary-anemia);">
-      <input 
-        id="input-mensagem"
-        type="text" 
-        placeholder="Escreva uma mensagem..." 
-        onkeypress="if(event.key === 'Enter') enviarMensagem()"
-        style="flex: 1; padding: 12px; border: 1px solid var(--tertiary-salmao); border-radius: 20px; font-size: 13px; outline: none;"
-      >
-      <button onclick="enviarMensagem()" style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--segundary-vinho); color: var(--color-white); border: none; font-size: 16px; cursor: pointer;">
-        ➤
-      </button>
+      <input id="input-mensagem" type="text" placeholder="Escreva uma mensagem..." onkeypress="if(event.key === 'Enter') enviarMensagem()" style="flex: 1; padding: 12px; border: 1px solid var(--tertiary-salmao); border-radius: 20px; font-size: 13px; outline: none;">
+      <button type="button" onclick="enviarMensagem()" style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--segundary-vinho); color: var(--color-white); border: none; font-size: 16px; cursor: pointer;">➤</button>
     </div>
   </div>
 
-  <!-- TELA 12: PERFIL DETALHADO (SOPHIA) -->
+  <!-- TELA 12: PERFIL DETALHADO DINÂMICO -->
   <div id="tela-perfil-detalhe" class="celular">
     <div>
       <div class="topo">
-        <button onclick="irParaTela('tela-descobrir')" class="voltar">←</button>
-        <strong style="font-family: var(--font-h); font-size: 16px;">Perfil de Sophia</strong>
-        <span class="etiqueta">♥ Amizade</span>
+        <button type="button" onclick="irParaTela('tela-descobrir')" class="voltar">←</button>
+        <strong id="detalhe-titulo" style="font-family: var(--font-h); font-size: 16px;">Perfil de Sophia</strong>
+        <span id="detalhe-tag" class="etiqueta">♥ Amizade</span>
       </div>
 
-      <img 
-        src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop" 
-        alt="Sophia" 
-        style="width: 100%; height: 260px; object-fit: cover; border-radius: 18px; margin-bottom: 16px;"
-      >
-
-      <h1>Sophia, 19</h1>
-      <p style="font-size: 13px; color: var(--primary-macaamor); font-weight: 600; margin-bottom: 14px;">
-        Marketing · SENAI Suíço-Brasileira
-      </p>
+      <img id="detalhe-foto" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop" alt="Perfil" style="width: 100%; height: 260px; object-fit: cover; border-radius: 18px; margin-bottom: 16px;">
+      <h1 id="detalhe-nome">Sophia, 19</h1>
+      <p id="detalhe-curso" style="font-size: 13px; color: var(--primary-macaamor); font-weight: 600; margin-bottom: 14px;">Marketing · SENAI Brás</p>
 
       <div class="box-info">
         <strong style="font-size: 13px; display: block; margin-bottom: 6px;">Sobre mim</strong>
-        <p style="font-size: 13px; color: var(--segundary-blush); line-height: 1.45;">
-          Sempre com café na mão entre uma aula de prototipagem e outra. Curto projetos de impressão 3D, música indie e descobrir cafeterias novas perto do metrô depois da aula.
-        </p>
+        <p id="detalhe-bio" style="font-size: 13px; color: var(--segundary-blush); line-height: 1.45;"></p>
       </div>
 
       <div class="opcoes-grid" style="margin-bottom: 14px;">
-        <div class="box-info" style="flex: 1; margin-bottom: 0;">
-          <span style="font-size: 11px; color: var(--tertiary-pessego);">Unidade</span>
-          <strong style="display: block; font-size: 13px;">SENAI Brás</strong>
-        </div>
-        <div class="box-info" style="flex: 1; margin-bottom: 0;">
-          <span style="font-size: 11px; color: var(--tertiary-pessego);">Semestre</span>
-          <strong style="display: block; font-size: 13px;">3º módulo</strong>
-        </div>
+        <div class="box-info" style="flex: 1; margin-bottom: 0;"><span style="font-size: 11px; color: var(--tertiary-pessego);">Unidade</span><strong style="display: block; font-size: 13px;">SENAI Brás</strong></div>
+        <div class="box-info" style="flex: 1; margin-bottom: 0;"><span style="font-size: 11px; color: var(--tertiary-pessego);">Turno</span><strong id="detalhe-turno" style="display: block; font-size: 13px;">Manhã</strong></div>
       </div>
 
       <strong style="font-size: 13px; display: block; margin-bottom: 8px;">Interesses</strong>
-      <div class="opcoes-grid" style="margin-bottom: 20px;">
-        <span class="tag-rosa">Prototipagem 3D</span>
-        <span class="tag-rosa">Café da cantina</span>
-        <span class="tag-rosa">Projeto integrador</span>
-        <span class="tag-rosa">UX & Design</span>
-      </div>
+      <div id="detalhe-interesses" class="opcoes-grid" style="margin-bottom: 20px;"></div>
     </div>
 
     <div class="acoes-swipe" style="margin-bottom: 0;">
-      <button onclick="irParaTela('tela-descobrir')" class="btn-passar">✕</button>
-      <button onclick="irParaTela('tela-match')" class="btn-like">♥</button>
+      <button type="button" onclick="irParaTela('tela-descobrir'); recusarPessoa();" class="btn-passar">✕</button>
+      <button type="button" onclick="curtirPessoa()" class="btn-like">♥</button>
     </div>
   </div>
 
@@ -831,15 +664,285 @@ HTML
     </nav>
   </div>
 
+<!-- TELA 8: DESCOBRIR -->
+  <div id="tela-descobrir" class="celular">
+    <div>
+      <div class="topo" style="margin-bottom: 12px;">
+        <div class="logo-area">
+          <div class="logo-icone">S</div>
+          <span>Senamora</span>
+        </div>
+        <span class="etiqueta">📍 SENAI Brás</span>
+      </div>
+
+      <div id="toast-recusa" class="toast-recusa">✕ Perfil recusado</div>
+
+      <div class="opcoes-grid grupo-unico" style="margin-bottom: 14px;">
+        <span class="opcao-btn ativo" style="padding: 6px 12px; font-size: 12px;">Todos</span>
+        <span class="opcao-btn" style="padding: 6px 12px; font-size: 12px;">Romance</span>
+        <span class="opcao-btn" style="padding: 6px 12px; font-size: 12px;">Amizade</span>
+      </div>
+
+      <div id="card-perfil-ativo" class="card-perfil" onclick="abrirPerfilDetalhado()">
+        <img id="perfil-foto" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop" alt="Sophia Florence">
+        <div class="card-gradiente">
+          <div>
+            <span id="perfil-objetivo" class="tag-objetivo">♥ Procurando: Amizade</span>
+            <span id="perfil-turno" style="font-size: 11px; margin-left: 8px; color: var(--tertiary-anemia);">Turno: Manhã</span>
+          </div>
+
+          <h2 id="perfil-nome" style="font-family: var(--font-h); font-size: 24px; margin-top: 4px;">Sophia Florence, 19</h2>
+          <p id="perfil-curso" style="font-size: 12px; color: var(--tertiary-salmao); margin-bottom: 8px;">Marketing · SENAI Brás</p>
+          <p id="perfil-bio" style="font-size: 12px; line-height: 1.4; color: var(--color-white);">
+            Sempre com café na mão entre uma aula de prototipagem e outra. Topa um papo no pátio?
+          </p>
+
+          <div id="perfil-tags" class="tags-interesses">
+            <span class="tag-pill">Prototipagem 3D</span>
+            <span class="tag-pill">Café</span>
+            <span class="tag-pill">Projeto integrador</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tela-sem-perfis" class="estado-vazio">
+        <div class="logo-icone" style="width: 54px; height: 54px; font-size: 24px; border-radius: 50%; margin-bottom: 14px; background-color: var(--tertiary-anemia); color: var(--segundary-vinho);">✕</div>
+        <h2 style="font-size: 20px; margin-bottom: 8px;">Sem mais pessoas por agora</h2>
+        <p class="subtitulo" style="margin-bottom: 18px;">Você já avaliou todos os estudantes disponíveis no momento. Quer ver de novo quem você recusou?</p>
+        <button type="button" onclick="reiniciarFila()" class="btn-vinho" style="margin-bottom: 0;">↺ Rever perfis recusados</button>
+      </div>
+
+      <div id="acoes-swipe-box" class="acoes-swipe">
+        <button type="button" onclick="recusarPessoa()" class="btn-passar" title="Negar perfil">✕</button>
+        <button type="button" onclick="curtirPessoa()" class="btn-like" title="Curtir">♥</button>
+      </div>
+    </div>
+
+    <nav class="menu-inferior">
+      <a onclick="irParaTela('tela-descobrir')" class="menu-item ativo">🔥<span>Descobrir</span></a>
+      <a onclick="irParaTela('tela-match')" class="menu-item">♥<span>Matches</span></a>
+      <a onclick="irParaTela('tela-conversas')" class="menu-item">💬<span>Conversas</span></a>
+      <a onclick="irParaTela('tela-meu-perfil')" class="menu-item">👤<span>Perfil</span></a>
+    </nav>
+  </div>
+
+  <!-- TELA 9: DEU MATCH! -->
+  <div id="tela-match" class="celular celular-escuro">
+    <div class="topo">
+      <div class="logo-area" style="color: var(--color-white);">
+        <div class="logo-icone" style="background-color: var(--primary-macaamor);">S</div>
+        <span>Senamora</span>
+      </div>
+      <a href="#" onclick="event.preventDefault(); irParaTela('tela-descobrir');" style="color: var(--color-white); text-decoration: none; font-size: 18px;">✕</a>
+    </div>
+
+    <div>
+      <span class="badge-translucida">📍 SENAI Brás · Modo Romance</span>
+
+      <div class="match-fotos">
+        <img id="match-minha-foto" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop" alt="Você">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&auto=format&fit=crop" alt="Sophia">
+      </div>
+
+      <h1 style="color: var(--color-white); font-size: 32px; margin-bottom: 10px;">Deu Match!</h1>
+      <p style="font-size: 14px; color: var(--tertiary-anemia); line-height: 1.4; max-width: 280px; margin: 0 auto 20px;">
+        Você e <strong style="color: var(--color-white);">Sophia</strong> curtiram um ao outro. Quebre o gelo antes do próximo intervalo.
+      </p>
+
+      <div style="display: flex; gap: 8px; background-color: rgba(255,255,255,0.12); padding: 6px; border-radius: 14px; margin-bottom: 16px;">
+        <input type="text" placeholder="Mande um oi para Sophia..." style="flex: 1; background: transparent; border: none; color: var(--color-white); padding: 8px 10px; font-size: 13px; outline: none;">
+        <button onclick="irParaTela('tela-chat')" style="background-color: var(--primary-rosababy); color: var(--color-white); border: none; border-radius: 10px; padding: 0 14px; font-weight: bold; cursor: pointer;">➤</button>
+      </div>
+    </div>
+
+    <div>
+      <button onclick="irParaTela('tela-chat')" class="btn-branco" style="color: var(--segundary-vinho); font-weight: 700; margin-bottom: 10px;">💬 Ir para o chat</button>
+      <a href="#" onclick="event.preventDefault(); irParaTela('tela-descobrir');" style="color: var(--tertiary-salmao); text-decoration: none; font-size: 13px; font-weight: 600;">Continuar explorando</a>
+    </div>
+  </div>
+
+  <!-- TELA 10: LISTA DE CONVERSAS -->
+  <div id="tela-conversas" class="celular">
+    <div>
+      <div class="topo">
+        <h1>Conversas</h1>
+        <span class="etiqueta">📍 SENAI Brás</span>
+      </div>
+
+      <div class="campo">
+        <input type="text" placeholder="🔍 Buscar por nome ou curso...">
+      </div>
+
+      <div class="opcoes-grid grupo-unico" style="margin-bottom: 16px;">
+        <span class="opcao-btn ativo" style="padding: 6px 12px; font-size: 12px;">Todos</span>
+        <span class="opcao-btn" style="padding: 6px 12px; font-size: 12px;">Romance</span>
+        <span class="opcao-btn" style="padding: 6px 12px; font-size: 12px;">Amizade</span>
+      </div>
+
+      <p style="font-size: 12px; font-weight: 700; margin-bottom: 10px;">Novos matches</p>
+      <div class="matches-row">
+        <div onclick="irParaTela('tela-chat')" class="match-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop" alt="Duda">Duda</div>
+        <div onclick="irParaTela('tela-chat')" class="match-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop" alt="Pedro">Pedro</div>
+        <div onclick="irParaTela('tela-chat')" class="match-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&auto=format&fit=crop" alt="Camila">Camila</div>
+        <div onclick="irParaTela('tela-chat')" class="match-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop" alt="Zé Felipe">Zé Felipe</div>
+      </div>
+
+      <p style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">Mensagens</p>
+
+      <div onclick="irParaTela('tela-chat')" class="chat-item">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop" alt="Duda">
+        <div class="chat-info">
+          <div class="chat-nome"><span>Duda · Design</span><span style="font-size: 11px; color: var(--primary-macaamor);">20:42</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <p class="chat-msg">Fechou! Me manda o oi quando sair da sala.</p>
+            <span class="badge-nao-lida">1</span>
+          </div>
+        </div>
+      </div>
+
+      <div onclick="irParaTela('tela-chat')" class="chat-item">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop" alt="Pedro">
+        <div class="chat-info">
+          <div class="chat-nome"><span>Pedro · Mecatrônica</span><span style="font-size: 11px; color: var(--tertiary-pessego);">19:15</span></div>
+          <p class="chat-msg">Qual laboratório você tá hoje?</p>
+        </div>
+      </div>
+
+      <div onclick="irParaTela('tela-chat')" class="chat-item">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&auto=format&fit=crop" alt="Camila">
+        <div class="chat-info">
+          <div class="chat-nome"><span>Camila · Redes</span><span style="font-size: 11px; color: var(--tertiary-pessego);">Seg</span></div>
+          <p class="chat-msg">Boa prova! Depois conta como foi.</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="menu-inferior">
+      <a onclick="irParaTela('tela-descobrir')" class="menu-item">🔥<span>Descobrir</span></a>
+      <a onclick="irParaTela('tela-match')" class="menu-item">♥<span>Matches</span></a>
+      <a onclick="irParaTela('tela-conversas')" class="menu-item ativo">💬<span>Conversas</span></a>
+      <a onclick="irParaTela('tela-meu-perfil')" class="menu-item">👤<span>Perfil</span></a>
+    </nav>
+  </div>
+
+  <!-- TELA 11: CHAT INDIVIDUAL -->
+  <div id="tela-chat" class="celular">
+    <div class="topo" style="border-bottom: 1px solid var(--tertiary-anemia); padding-bottom: 12px; margin-bottom: 10px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button onclick="irParaTela('tela-conversas')" class="voltar">←</button>
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop" alt="Duda" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;">
+        <div>
+          <strong style="font-size: 14px; display: block;">Duda, 21</strong>
+          <span style="font-size: 11px; color: var(--primary-macaamor);">● Online agora</span>
+        </div>
+      </div>
+      <span class="etiqueta">♥ Amizade</span>
+    </div>
+
+    <div id="lista-mensagens" class="mensagens-area">
+      <div style="text-align: center; margin-bottom: 8px;"><span class="tag-rosa">♥ Match no SENAI Brás · Ontem</span></div>
+      <div class="msg-recebida">Oi! Vi que você também estuda à noite no Brás haha<span class="msg-hora">20:35</span></div>
+      <div class="msg-enviada">Sim!! Sobrevivendo à base de café do intervalo das 20h45 😂<span class="msg-hora">20:36</span></div>
+      <div class="msg-recebida">Nossa, total. Vai estar no pátio perto da oficina de prototipagem?<span class="msg-hora">20:40</span></div>
+      <div class="msg-enviada">Fechou! Me manda o oi quando sair da sala.<span class="msg-hora">20:42</span></div>
+    </div>
+
+    <div style="display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--tertiary-anemia);">
+      <input id="input-mensagem" type="text" placeholder="Escreva uma mensagem..." onkeypress="if(event.key === 'Enter') enviarMensagem()" style="flex: 1; padding: 12px; border: 1px solid var(--tertiary-salmao); border-radius: 20px; font-size: 13px; outline: none;">
+      <button onclick="enviarMensagem()" style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--segundary-vinho); color: var(--color-white); border: none; font-size: 16px; cursor: pointer;">➤</button>
+    </div>
+  </div>
+
+  <!-- TELA 12: PERFIL DETALHADO -->
+  <div id="tela-perfil-detalhe" class="celular">
+    <div>
+      <div class="topo">
+        <button onclick="irParaTela('tela-descobrir')" class="voltar">←</button>
+        <strong style="font-family: var(--font-h); font-size: 16px;">Perfil de Sophia</strong>
+        <span class="etiqueta">♥ Amizade</span>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop" alt="Sophia" style="width: 100%; height: 260px; object-fit: cover; border-radius: 18px; margin-bottom: 16px;">
+      <h1>Sophia, 19</h1>
+      <p style="font-size: 13px; color: var(--primary-macaamor); font-weight: 600; margin-bottom: 14px;">Marketing · SENAI Suíço-Brasileira</p>
+
+      <div class="box-info">
+        <strong style="font-size: 13px; display: block; margin-bottom: 6px;">Sobre mim</strong>
+        <p style="font-size: 13px; color: var(--segundary-blush); line-height: 1.45;">Sempre com café na mão entre uma aula de prototipagem e outra. Curto projetos de impressão 3D, música indie e descobrir cafeterias novas perto do metrô depois da aula.</p>
+      </div>
+
+      <div class="opcoes-grid" style="margin-bottom: 14px;">
+        <div class="box-info" style="flex: 1; margin-bottom: 0;"><span style="font-size: 11px; color: var(--tertiary-pessego);">Unidade</span><strong style="display: block; font-size: 13px;">SENAI Brás</strong></div>
+        <div class="box-info" style="flex: 1; margin-bottom: 0;"><span style="font-size: 11px; color: var(--tertiary-pessego);">Semestre</span><strong style="display: block; font-size: 13px;">3º módulo</strong></div>
+      </div>
+
+      <strong style="font-size: 13px; display: block; margin-bottom: 8px;">Interesses</strong>
+      <div class="opcoes-grid" style="margin-bottom: 20px;">
+        <span class="tag-rosa">Prototipagem 3D</span>
+        <span class="tag-rosa">Café da cantina</span>
+        <span class="tag-rosa">Projeto integrador</span>
+        <span class="tag-rosa">UX & Design</span>
+      </div>
+    </div>
+
+    <div class="acoes-swipe" style="margin-bottom: 0;">
+      <button type="button" onclick="irParaTela('tela-descobrir'); recusarPessoa();" class="btn-passar">✕</button>
+      <button type="button" onclick="irParaTela('tela-match')" class="btn-like">♥</button>
+    </div>
+  </div>
+
+  <!-- TELA 13: MEU PERFIL -->
+  <div id="tela-meu-perfil" class="celular">
+    <div>
+      <div class="topo">
+        <h1 style="font-size: 20px; margin:0;">Meu Perfil</h1>
+        <span class="etiqueta">Editando</span>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 18px;">
+        <img id="meu-perfil-foto" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop" alt="Minha foto" style="width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-rosababy); margin-bottom: 8px;">
+        <h2 style="font-size: 20px;">Virgínia, 20</h2>
+        <span style="font-size: 12px; color: var(--segundary-blush);">Sistemas · SENAI Brás</span>
+      </div>
+
+      <div class="box-info">
+        <strong style="font-size: 12.5px; display: block; margin-bottom: 6px;">Sobre mim</strong>
+        <p style="font-size: 12.5px; color: var(--segundary-blush); line-height: 1.4;">Desenvolvendo o TCC no laboratório de informática. Sempre pronta para um café no intervalo!</p>
+      </div>
+
+      <div class="box-info">
+        <strong style="font-size: 12.5px; display: block; margin-bottom: 8px;">Preferências de busca</strong>
+        <div class="opcoes-grid grupo-unico">
+          <span class="opcao-btn ativo">Romance</span>
+          <span class="opcao-btn">Amizade</span>
+          <span class="opcao-btn">Os dois</span>
+        </div>
+      </div>
+
+      <button onclick="irParaTela('tela-landing')" class="btn-branco" style="margin-top: 10px; color: var(--primary-macaamor);">Sair da conta</button>
+    </div>
+
+    <nav class="menu-inferior">
+      <a onclick="irParaTela('tela-descobrir')" class="menu-item">🔥<span>Descobrir</span></a>
+      <a onclick="irParaTela('tela-match')" class="menu-item">♥<span>Matches</span></a>
+      <a onclick="irParaTela('tela-conversas')" class="menu-item">💬<span>Conversas</span></a>
+      <a onclick="irParaTela('tela-meu-perfil')" class="menu-item ativo">👤<span>Perfil</span></a>
+    </nav>
+  </div>
+
   <script>
+    // =========================================
+    // 1. NAVEGAÇÃO ENTRE TELAS
+    // =========================================
     function irParaTela(idTela) {
-      document.querySelectorAll('.celular').forEach(tela => {
-        tela.classList.remove('ativa');
-      });
+      document.querySelectorAll('.celular').forEach(t => t.classList.remove('ativa'));
       const proxima = document.getElementById(idTela);
       if (proxima) {
         proxima.classList.add('ativa');
         window.scrollTo(0, 0);
+      }
+      if (idTela === 'tela-conversas') {
+        renderizarConversas();
       }
     }
 
@@ -856,23 +959,379 @@ HTML
       });
     });
 
+    // =========================================
+    // 2. UPLOAD DE FOTOS NO CADASTRO
+    // =========================================
+    let fotosUsuario = [null, null, null];
+    let slotAtual = 0;
+
+    function processarFotoSelecionada(event) {
+      const arquivo = event.target.files[0];
+      if (!arquivo) return;
+      const leitor = new FileReader();
+      leitor.onload = function (e) {
+        fotosUsuario[slotAtual] = e.target.result;
+        renderizarGradeFotos();
+        const primeiraFoto = fotosUsuario.find(f => f !== null);
+        if (primeiraFoto) {
+          const imgMatch = document.getElementById("match-minha-foto");
+          const imgPerfil = document.getElementById("meu-perfil-foto");
+          if (imgMatch) imgMatch.src = primeiraFoto;
+          if (imgPerfil) imgPerfil.src = primeiraFoto;
+        }
+      };
+      leitor.readAsDataURL(arquivo);
+      event.target.value = "";
+    }
+
+    function removerFoto(event, indice) {
+      event.preventDefault();
+      event.stopPropagation();
+      fotosUsuario[indice] = null;
+      renderizarGradeFotos();
+    }
+
+    function renderizarGradeFotos() {
+      const grade = document.getElementById("grade-fotos-cadastro");
+      const total = fotosUsuario.filter(f => f !== null).length;
+      document.getElementById("contador-fotos").textContent = `Suas fotos (${total} / 3 adicionadas)`;
+      grade.innerHTML = fotosUsuario.map((foto, index) => {
+        if (foto) {
+          return `<label for="input-foto-perfil" class="foto-slot" onclick="slotAtual = ${index}"><img src="${foto}" alt="Foto ${index + 1}"><button type="button" class="btn-remover-foto" onclick="removerFoto(event, ${index})" title="Remover foto">✕</button></label>`;
+        }
+        return `<label for="input-foto-perfil" class="foto-slot" onclick="slotAtual = ${index}">+ Adicionar</label>`;
+      }).join("");
+    }
+
+    // =========================================
+    // 3. LISTA DE PERFIS DO DESCOBRIR (5 PESSOAS)
+    // =========================================
+    const listaEstudantes = [
+      {
+        id: "sophia",
+        nome: "Sophia Florence, 19",
+        primeiroNome: "Sophia",
+        curso: "Marketing · SENAI Brás",
+        objetivo: "♥ Procurando: Amizade",
+        tagCurta: "♥ Amizade",
+        turno: "Turno: Manhã",
+        bio: "Sempre com café na mão entre uma aula de prototipagem e outra. Topa um papo no pátio?",
+        foto: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop",
+        tags: ["Prototipagem 3D", "Café", "Projeto integrador"]
+      },
+      {
+        id: "pedro",
+        nome: "Pedro Henrique, 20",
+        primeiroNome: "Pedro",
+        curso: "Mecatrônica · SENAI Brás",
+        objetivo: "♥ Procurando: Romance",
+        tagCurta: "♥ Romance",
+        turno: "Turno: Noite",
+        bio: "Entre circuitos, Arduino e um salgado na cantina às 20h45. Bora trocar ideia?",
+        foto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&auto=format&fit=crop",
+        tags: ["Robótica", "Arduino", "Música indie"]
+      },
+      {
+        id: "camila",
+        nome: "Camila Duarte, 18",
+        primeiroNome: "Camila",
+        curso: "Redes de Computadores · SENAI Brás",
+        objetivo: "♥ Procurando: Os dois",
+        tagCurta: "♥ Romance e Amizade",
+        turno: "Turno: Tarde",
+        bio: "Curto games, séries de ficção e conversar sobre projetos de tecnologia no intervalo.",
+        foto: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop",
+        tags: ["Games", "Programação", "Séries"]
+      },
+      {
+        id: "lucas",
+        nome: "Lucas Andrade, 21",
+        primeiroNome: "Lucas",
+        curso: "Desenvolvimento de Sistemas · SENAI Brás",
+        objetivo: "♥ Procurando: Romance",
+        tagCurta: "♥ Romance",
+        turno: "Turno: Noite",
+        bio: "Viciado em código, café preto e fone de ouvido no metrô. Alguém pra dividir a mesa no intervalo?",
+        foto: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&auto=format&fit=crop",
+        tags: ["Java & Web", "Café", "Cinema"]
+      },
+      {
+        id: "beatriz",
+        nome: "Beatriz Nogueira, 19",
+        primeiroNome: "Beatriz",
+        curso: "Design Gráfico · SENAI Brás",
+        objetivo: "♥ Procurando: Amizade",
+        tagCurta: "♥ Amizade",
+        turno: "Turno: Manhã",
+        bio: "Sempre desenhando no caderno no pátio e testando ideias novas no Figma. Chama aí!",
+        foto: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&auto=format&fit=crop",
+        tags: ["UI/UX", "Ilustração", "Fotografia"]
+      }
+    ];
+
+    let indiceAtual = 0;
+    let ultimoMatch = listaEstudantes[0];
+
+    function avancarProximoPerfil() {
+      indiceAtual++;
+      const card = document.getElementById("card-perfil-ativo");
+      const acoes = document.getElementById("acoes-swipe-box");
+      const vazio = document.getElementById("tela-sem-perfis");
+
+      if (indiceAtual >= listaEstudantes.length) {
+        if (card) card.style.display = "none";
+        if (acoes) acoes.style.display = "none";
+        if (vazio) vazio.classList.add("visivel");
+        return;
+      }
+
+      const pessoa = listaEstudantes[indiceAtual];
+      document.getElementById("perfil-foto").src = pessoa.foto;
+      document.getElementById("perfil-objetivo").textContent = pessoa.objetivo;
+      document.getElementById("perfil-turno").textContent = pessoa.turno;
+      document.getElementById("perfil-nome").textContent = pessoa.nome;
+      document.getElementById("perfil-curso").textContent = pessoa.curso;
+      document.getElementById("perfil-bio").textContent = pessoa.bio;
+      document.getElementById("perfil-tags").innerHTML = pessoa.tags.map(t => `<span class="tag-pill">${t}</span>`).join("");
+    }
+
+    // Botão X (Recusar)
+    function recusarPessoa() {
+      if (indiceAtual >= listaEstudantes.length) return;
+      const card = document.getElementById("card-perfil-ativo");
+      const toast = document.getElementById("toast-recusa");
+
+      if (toast) {
+        toast.textContent = `✕ Você recusou ${listaEstudantes[indiceAtual].primeiroNome}`;
+        toast.classList.add("visivel");
+        setTimeout(() => toast.classList.remove("visivel"), 1400);
+      }
+
+      if (card) card.classList.add("recusando");
+      setTimeout(() => {
+        if (card) card.classList.remove("recusando");
+        avancarProximoPerfil();
+      }, 260);
+    }
+
+    // Botão Coração (Dar Match com a foto exata da pessoa)
+    function curtirPessoa() {
+      if (indiceAtual >= listaEstudantes.length) return;
+      const pessoa = listaEstudantes[indiceAtual];
+      ultimoMatch = pessoa;
+
+      // Atualiza foto e nome na tela "Deu Match!"
+      document.getElementById("match-pessoa-foto").src = pessoa.foto;
+      document.getElementById("match-pessoa-nome").textContent = pessoa.primeiroNome;
+      document.getElementById("match-badge").textContent = `📍 SENAI Brás · ${pessoa.tagCurta.replace("♥ ", "")}`;
+      document.getElementById("input-match-rapido").placeholder = `Mande um oi para ${pessoa.primeiroNome}...`;
+
+      // Garante que essa pessoa exista na lista de conversas
+      if (!conversasDados[pessoa.id]) {
+        conversasDados[pessoa.id] = {
+          id: pessoa.id,
+          nome: pessoa.nome,
+          primeiroNome: pessoa.primeiroNome,
+          curso: pessoa.curso.split(" · ")[0],
+          tag: pessoa.tagCurta,
+          foto: pessoa.foto,
+          hora: "Agora",
+          naoLida: 1,
+          mensagens: [
+            { tipo: "recebida", texto: `Oi! Que legal que demos match aqui no SENAI 😊`, hora: "Agora" }
+          ]
+        };
+      }
+
+      avancarProximoPerfil();
+      irParaTela("tela-match");
+    }
+
+    function reiniciarFila() {
+      indiceAtual = -1;
+      document.getElementById("tela-sem-perfis").classList.remove("visivel");
+      document.getElementById("card-perfil-ativo").style.display = "block";
+      document.getElementById("acoes-swipe-box").style.display = "flex";
+      avancarProximoPerfil();
+    }
+
+    function abrirPerfilDetalhado() {
+      if (indiceAtual >= listaEstudantes.length) return;
+      const pessoa = listaEstudantes[indiceAtual];
+      document.getElementById("detalhe-titulo").textContent = `Perfil de ${pessoa.primeiroNome}`;
+      document.getElementById("detalhe-tag").textContent = pessoa.tagCurta;
+      document.getElementById("detalhe-foto").src = pessoa.foto;
+      document.getElementById("detalhe-nome").textContent = pessoa.nome;
+      document.getElementById("detalhe-curso").textContent = pessoa.curso;
+      document.getElementById("detalhe-bio").textContent = pessoa.bio;
+      document.getElementById("detalhe-turno").textContent = pessoa.turno.replace("Turno: ", "");
+      document.getElementById("detalhe-interesses").innerHTML = pessoa.tags.map(t => `<span class="tag-rosa">${t}</span>`).join("");
+      irParaTela("tela-perfil-detalhe");
+    }
+
+    // =========================================
+    // 4. CONVERSAS E CHAT COM VÁRIAS PESSOAS
+    // =========================================
+    const conversasDados = {
+      duda: {
+        id: "duda",
+        nome: "Duda, 21",
+        primeiroNome: "Duda",
+        curso: "Design",
+        tag: "♥ Amizade",
+        foto: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop",
+        hora: "20:42",
+        naoLida: 1,
+        mensagens: [
+          { tipo: "recebida", texto: "Oi! Vi que você também estuda à noite no Brás haha", hora: "20:35" },
+          { tipo: "enviada", texto: "Sim!! Sobrevivendo à base de café do intervalo das 20h45 😂", hora: "20:36" },
+          { tipo: "recebida", texto: "Nossa, total. Vai estar no pátio perto da oficina de prototipagem?", hora: "20:40" },
+          { tipo: "enviada", texto: "Fechou! Me manda o oi quando sair da sala.", hora: "20:42" }
+        ]
+      },
+      pedro: {
+        id: "pedro",
+        nome: "Pedro, 20",
+        primeiroNome: "Pedro",
+        curso: "Mecatrônica",
+        tag: "♥ Romance",
+        foto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop",
+        hora: "19:15",
+        naoLida: 0,
+        mensagens: [
+          { tipo: "recebida", texto: "E aí! Qual laboratório você tá hoje?", hora: "19:15" }
+        ]
+      },
+      camila: {
+        id: "camila",
+        nome: "Camila, 18",
+        primeiroNome: "Camila",
+        curso: "Redes",
+        tag: "♥ Amizade",
+        foto: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&auto=format&fit=crop",
+        hora: "Seg",
+        naoLida: 0,
+        mensagens: [
+          { tipo: "recebida", texto: "Boa prova! Depois conta como foi.", hora: "Seg" }
+        ]
+      },
+      zefelipe: {
+        id: "zefelipe",
+        nome: "Zé Felipe, 22",
+        primeiroNome: "Zé Felipe",
+        curso: "Automação",
+        tag: "♥ Romance",
+        foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop",
+        hora: "Dom",
+        naoLida: 0,
+        mensagens: [
+          { tipo: "recebida", texto: "Bora tomar um café na cantina antes da aula começar?", hora: "Dom" }
+        ]
+      }
+    };
+
+    let chatAtivoId = "duda";
+
+    function renderizarConversas() {
+      const busca = (document.getElementById("busca-conversa")?.value || "").toLowerCase();
+      const rowMatches = document.getElementById("lista-novos-matches");
+      const listaChats = document.getElementById("lista-chats-ativos");
+      if (!rowMatches || !listaChats) return;
+
+      const todas = Object.values(conversasDados).filter(c =>
+        c.primeiroNome.toLowerCase().includes(busca) || c.curso.toLowerCase().includes(busca)
+      );
+
+      rowMatches.innerHTML = todas.map(c => `
+        <div onclick="abrirChat('${c.id}')" class="match-avatar">
+          <img src="${c.foto}" alt="${c.primeiroNome}">
+          ${c.primeiroNome}
+        </div>
+      `).join("");
+
+      listaChats.innerHTML = todas.map(c => {
+        const ultimaMsg = c.mensagens[c.mensagens.length - 1]?.texto || "";
+        const badge = c.naoLida > 0 ? `<span class="badge-nao-lida">${c.naoLida}</span>` : "";
+        return `
+          <div onclick="abrirChat('${c.id}')" class="chat-item">
+            <img src="${c.foto}" alt="${c.primeiroNome}">
+            <div class="chat-info">
+              <div class="chat-nome">
+                <span>${c.primeiroNome} · ${c.curso}</span>
+                <span style="font-size: 11px; color: var(--primary-macaamor);">${c.hora}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p class="chat-msg">${ultimaMsg}</p>
+                ${badge}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function abrirChat(idContato) {
+      chatAtivoId = idContato;
+      const contato = conversasDados[idContato];
+      if (!contato) return;
+
+      contato.naoLida = 0;
+      document.getElementById("chat-header-foto").src = contato.foto;
+      document.getElementById("chat-header-nome").textContent = contato.nome;
+      document.getElementById("chat-header-tag").textContent = contato.tag;
+
+      const lista = document.getElementById("lista-mensagens");
+      lista.innerHTML = `<div style="text-align: center; margin-bottom: 8px;"><span class="tag-rosa">♥ Match no SENAI Brás com ${contato.primeiroNome}</span></div>` +
+        contato.mensagens.map(m => `
+          <div class="${m.tipo === 'enviada' ? 'msg-enviada' : 'msg-recebida'}">
+            ${m.texto}<span class="msg-hora">${m.hora}</span>
+          </div>
+        `).join("");
+
+      irParaTela("tela-chat");
+      lista.scrollTop = lista.scrollHeight;
+    }
+
+    function abrirChatDoMatch() {
+      abrirChat(ultimoMatch.id);
+    }
+
+    function enviarMensagemDoMatch() {
+      const inputRapido = document.getElementById("input-match-rapido");
+      const texto = inputRapido.value.trim();
+      abrirChat(ultimoMatch.id);
+      if (texto) {
+        document.getElementById("input-mensagem").value = texto;
+        inputRapido.value = "";
+        enviarMensagem();
+      }
+    }
+
     function enviarMensagem() {
-      const input = document.getElementById('input-mensagem');
+      const input = document.getElementById("input-mensagem");
       const texto = input.value.trim();
       if (!texto) return;
 
-      const lista = document.getElementById('lista-mensagens');
       const agora = new Date();
       const hora = agora.getHours().toString().padStart(2, '0') + ':' + agora.getMinutes().toString().padStart(2, '0');
 
-      const msgDiv = document.createElement('div');
-      msgDiv.className = 'msg-enviada';
-      msgDiv.innerHTML = `${texto}<span class="msg-hora">${hora}</span>`;
+      const contato = conversasDados[chatAtivoId];
+      contato.mensagens.push({ tipo: "enviada", texto: texto, hora: hora });
+      contato.hora = hora;
 
+      const lista = document.getElementById("lista-mensagens");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "msg-enviada";
+      msgDiv.innerHTML = `${texto}<span class="msg-hora">${hora}</span>`;
       lista.appendChild(msgDiv);
       lista.scrollTop = lista.scrollHeight;
-      input.value = '';
+      input.value = "";
     }
+
+    // Inicializa a lista de conversas ao abrir a página
+    renderizarConversas();
   </script>
+</body>
+</html>
 </body>
 </html>
